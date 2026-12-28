@@ -766,7 +766,7 @@
                       { id: "fsu1", math: "(a + b)² = a² + 2ab + b²", desc: "Квадрат суммы", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `Результат = ${Math.pow(v.a + v.b, 2).toFixed(2)}` },
                       { id: "fsu2", math: "(a - b)² = a² - 2ab + b²", desc: "Квадрат разности", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `Результат = ${Math.pow(v.a - v.b, 2).toFixed(2)}` },
                       { id: "fsu3", math: "a² - b² = (a - b)(a + b)", desc: "Разность квадратов", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `Результат = ${(v.a * v.a - v.b * v.b).toFixed(2)}` },
-                      { id: "fsu4", math: "a³ ± b³ = (a ± b)(a² ∓ ab + b²)", desc: "Сумма кубов (a³ + b³)", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `a³ + b³ = ${(Math.pow(v.a, 3) + Math.pow(v.b, 3)).toFixed(2)}` }
+                      { id: "fsu4", math: "a³ ± b³ = (a ± b)(a² ± ab + b²)", desc: "Сумма кубов (a³ + b³)", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `a³ + b³ = ${(Math.pow(v.a, 3) + Math.pow(v.b, 3)).toFixed(2)}` }
                     ]
                   }
                 ]
