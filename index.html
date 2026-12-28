@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ФизЛаб — Физика и Космос</title>
-  <link rel="icon" type="image/png" href="/fizlab/logo.png?v=6" />
-  <link rel="apple-touch-icon" href="/fizlab/logo.png?v=6" />
+  <title>ФизЛаб — Физика, Математика и Космос</title>
+  <link rel="icon" type="image/png" href="/fizlab/logo.png?v=8" />
+  <link rel="apple-touch-icon" href="/fizlab/logo.png?v=8" />
   <style>
-    /* =========================================
-       1. БАЗОВЫЙ СТИЛЬ (НЕОН) — СВЕТЛАЯ И ТЕМНАЯ
-       ========================================= */
     :root {
       --bg-color: #ffffff;
       --card-bg: #ffffff;
@@ -44,9 +41,6 @@
       --sub-b-color: rgba(139, 92, 246, 0.55);
     }
 
-    /* =========================================
-       2. СТИЛЬ DUOLINGO — СВЕТЛАЯ И ТЕМНАЯ
-       ========================================= */
     body.duo {
       --bg-color: #f4f2ff;
       --card-bg: #ffffff;
@@ -94,7 +88,7 @@
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
-      padding: 16px 16px 45px;
+      padding: 16px 16px 95px;
       transition: background-color 0.25s, color 0.25s;
       max-width: 600px;
       margin: 0 auto;
@@ -104,7 +98,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       gap: 8px;
     }
 
@@ -135,20 +129,28 @@
       border: var(--border-w) solid var(--border-color);
       border-bottom: calc(var(--border-b-w) - 1px) solid var(--border-b-color);
       color: var(--text-main);
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 14px;
-font-size: 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: var(--card-shadow);
       transition: transform 0.1s;
     }
 
-    .ctrl-btn:active {
-      transform: translateY(2px);
+    .ctrl-btn:active { transform: translateY(2px); }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
     }
 
-    .main-section { margin-bottom: 16px; }
+    .main-section { margin-bottom: 15px; }
 
     .main-card-btn {
       width: 100%;
@@ -156,7 +158,7 @@ font-size: 12px;
       border: var(--border-w) solid var(--border-color);
       border-bottom: var(--border-b-w) solid var(--border-b-color);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -166,9 +168,7 @@ font-size: 12px;
       transition: transform 0.1s;
     }
 
-    .main-card-btn:active {
-      transform: translateY(2px);
-    }
+    .main-card-btn:active { transform: translateY(2px); }
 
     .main-card-title {
       font-size: 19px;
@@ -182,11 +182,11 @@ font-size: 12px;
       font-size: 13px;
       font-weight: 500;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .arrow {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--accent-purple);
       transition: transform 0.25s ease;
       font-weight: 900;
@@ -223,9 +223,7 @@ font-size: 12px;
       transition: transform 0.1s;
     }
 
-    .sub-card-btn:active {
-      transform: translateY(2px);
-    }
+    .sub-card-btn:active { transform: translateY(2px); }
 
     .class-btn {
       width: 100%;
@@ -245,9 +243,7 @@ font-size: 12px;
       transition: transform 0.1s;
     }
 
-    .class-btn:active {
-      transform: translateY(2px);
-    }
+    .class-btn:active { transform: translateY(2px); }
 
     .topic-card {
       background: var(--inner-card-bg);
@@ -296,7 +292,7 @@ font-size: 12px;
     }
 
     .formula-math {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--accent-blue);
     }
@@ -305,7 +301,7 @@ font-size: 12px;
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 2px;
-}
+    }
 
     .calc-toggle-btn {
       background: linear-gradient(135deg, #8b5cf6, #3b82f6);
@@ -374,8 +370,8 @@ font-size: 12px;
     }
 
     .task-input {
-      width: 120px;
-      padding: 6px 10px;
+      width: 125px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border-color);
       background: var(--input-bg);
@@ -387,7 +383,7 @@ font-size: 12px;
       background: linear-gradient(135deg, #8b5cf6, #3b82f6);
       color: #fff;
       border: none;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
@@ -422,46 +418,224 @@ font-size: 12px;
     }
 
     .task-solution.active { display: block; }
+
+    .smart-calc-box {
+      background: var(--card-bg);
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: var(--border-b-w) solid var(--border-b-color);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .calc-screen {
+      background: var(--input-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .calc-expr {
+      font-size: 15px;
+      color: var(--text-muted);
+      min-height: 20px;
+      word-break: break-all;
+    }
+
+    .calc-main-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .calc-frac-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-purple);
+      margin-top: 4px;
+      min-height: 18px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .c-btn {
+      background: var(--sub-card-bg);
+      border: var(--border-w) solid var(--sub-b-color);
+      border-bottom: calc(var(--border-b-w) - 1px) solid var(--sub-b-color);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 800;
+      padding: 14px 0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.08s;
+    }
+
+    .c-btn:active { transform: translateY(2px); }
+
+    .c-btn.op {
+      color: var(--accent-purple);
+      background: var(--card-bg);
+    }
+
+    .c-btn.eq {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: #ffffff;
+      border: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      border-top: 2px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px 10px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      flex: 1;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-item svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-item.active { color: var(--accent-purple); }
   </style>
 </head>
 <body>
   <header>
     <div>
       <div class="logo">ФизЛаб</div>
-      <div class="subtitle">Справочник: Физика и Космос</div>
+      <div class="subtitle">Физика, Математика и Космос</div>
     </div>
     <div class="header-controls">
-      <button class="ctrl-btn" id="styleToggle" onclick="toggleStyle()">🎨 Неон</button>
-      <button class="ctrl-btn" id="themeToggle" onclick="toggleTheme()">🌙 Тема</button>
+      <button class="ctrl-btn" id="styleToggle" onclick="toggleStyle()">Неон</button>
+      <button class="ctrl-btn" id="themeToggle" onclick="toggleTheme()">Тёмная</button>
     </div>
   </header>
-  <div id="app-root"></div>
 
+  <div id="tab-ref" class="tab-view active">
+    <div id="app-root"></div>
+  </div>
+
+  <div id="tab-tasks" class="tab-view">
+    <div class="section-heading">Тренажёр задач</div>
+    <div id="tasks-root"></div>
+  </div>
+
+  <div id="tab-calc" class="tab-view">
+    <div class="section-heading">Умный калькулятор</div>
+    <div class="smart-calc-box">
+      <div class="calc-screen">
+        <div class="calc-expr" id="sc-expr"></div>
+        <div class="calc-main-val" id="sc-val">0</div>
+        <div class="calc-frac-val" id="sc-frac"></div>
+      </div>
+      <div class="calc-grid">
+        <button class="c-btn op" onclick="scClear()">C</button>
+        <button class="c-btn op" onclick="scBack()">⌫</button>
+        <button class="c-btn op" onclick="scAdd('(')">(</button>
+        <button class="c-btn op" onclick="scAdd(')')">)</button>
+
+        <button class="c-btn op" onclick="scAdd('^2')">x²</button>
+        <button class="c-btn op" onclick="scAdd('^')">xʸ</button>
+        <button class="c-btn op" onclick="scAdd('sqrt(')">√</button>
+        <button class="c-btn op" onclick="scAdd('/')">÷</button>
+
+        <button class="c-btn" onclick="scAdd('7')">7</button>
+        <button class="c-btn" onclick="scAdd('8')">8</button>
+        <button class="c-btn" onclick="scAdd('9')">9</button>
+        <button class="c-btn op" onclick="scAdd('*')">×</button>
+
+        <button class="c-btn" onclick="scAdd('4')">4</button>
+        <button class="c-btn" onclick="scAdd('5')">5</button>
+        <button class="c-btn" onclick="scAdd('6')">6</button>
+        <button class="c-btn op" onclick="scAdd('-')">−</button>
+
+        <button class="c-btn" onclick="scAdd('1')">1</button>
+        <button class="c-btn" onclick="scAdd('2')">2</button>
+        <button class="c-btn" onclick="scAdd('3')">3</button>
+        <button class="c-btn op" onclick="scAdd('+')">+</button>
+
+        <button class="c-btn" onclick="scAdd('0')">0</button>
+        <button class="c-btn" onclick="scAdd('.')">.</button>
+        <button class="c-btn op" onclick="scAdd('3.14159')">π</button>
+        <button class="c-btn eq" onclick="scEval()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-ref" onclick="switchTab('ref')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Справочник</span>
+    </button>
+    <button class="nav-item" id="nav-tasks" onclick="switchTab('tasks')">
+      <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <span>Задачи</span>
+    </button>
+    <button class="nav-item" id="nav-calc" onclick="switchTab('calc')">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"></rect><line x1="8" y1="8" x2="10" y2="8"></line><line x1="9" y1="7" x2="9" y2="9"></line><line x1="14" y1="8" x2="16" y2="8"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="8" y1="17" x2="10" y2="17"></line><line x1="14" y1="15.5" x2="16" y2="15.5"></line></svg>
+      <span>Калькулятор</span>
+    </button>
+  </nav>
   <script>
-      
     const APP_DATA = [
       {
         id: "school-physics",
         title: "Школьная физика",
-        desc: "Формулы с калькулятором, теория и задачи (7–9 классы)",
+        desc: "Формулы с калькулятором и конспекты (7–9 классы)",
         categories: [
           {
-            id: "formulas",
-            title: "📐 Формулы и калькулятор",
+            id: "phys-formulas",
+            title: "Формулы и калькулятор",
             classes: [
               {
                 grade: "7 класс (Механика и давление)",
                 topics: [
                   {
-                    name: "10 главных формул 7 класса",
+                    name: "Главные формулы 7 класса",
                     formulas: [
                       { id: "v7", math: "v = S / t", desc: "Скорость равномерного движения", inputs: [{ key: "s", label: "Путь S (м)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `v = ${(v.s / v.t).toFixed(2)} м/с` },
                       { id: "m7", math: "m = ρ · V", desc: "Масса тела через плотность", inputs: [{ key: "r", label: "Плотность ρ (кг/м³)" }, { key: "v", label: "Объем V (м³)" }], calc: (v) => `m = ${(v.r * v.v).toFixed(3)} кг` },
                       { id: "rho7", math: "ρ = m / V", desc: "Плотность вещества", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "v", label: "Объем V (м³)" }], calc: (v) => v.v === 0 ? "V ≠ 0" : `ρ = ${(v.m / v.v).toFixed(2)} кг/м³` },
-                      { id: "ft7", math: "Fтяж = m · g", desc: "Сила тяжести (g ≈ 9.8 м/с²)", inputs: [{ key: "m", label: "Масса m (кг)" }], calc: (v) => `Fтяж = ${(v.m * 9.8).toFixed(2)} Н` },
+                      { id: "ft7", math: "Fтяж = m · g", desc: "Сила тяжести (g = 9.8 м/с²)", inputs: [{ key: "m", label: "Масса m (кг)" }], calc: (v) => `Fтяж = ${(v.m * 9.8).toFixed(2)} Н` },
                       { id: "fu7", math: "Fупр = k · Δx", desc: "Сила упругости (Закон Гука)", inputs: [{ key: "k", label: "Жесткость k (Н/м)" }, { key: "x", label: "Удлинение Δx (м)" }], calc: (v) => `Fупр = ${(v.k * v.x).toFixed(2)} Н` },
                       { id: "p7", math: "p = F / S", desc: "Давление твердого тела", inputs: [{ key: "f", label: "Сила F (Н)" }, { key: "s", label: "Площадь S (м²)" }], calc: (v) => v.s === 0 ? "S ≠ 0" : `p = ${(v.f / v.s).toFixed(2)} Па` },
-                      { id: "ph7", math: "p = ρ · g · h", desc: "Гидростатическое давление жидкости", inputs: [{ key: "r", label: "Плотность ρ (кг/м³)" }, { key: "h", label: "Глубина h (м)" }], calc: (v) => `p = ${(v.r * 9.8 * v.h).toFixed(1)} Па` },
+                      { id: "ph7", math: "p = ρ · g · h", desc: "Давление жидкости на глубине", inputs: [{ key: "r", label: "Плотность ρ (кг/м³)" }, { key: "h", label: "Глубина h (м)" }], calc: (v) => `p = ${(v.r * 9.8 * v.h).toFixed(1)} Па` },
                       { id: "fa7", math: "Fа = ρж · g · Vт", desc: "Выталкивающая сила Архимеда", inputs: [{ key: "r", label: "Плотность жидк. ρ (кг/м³)" }, { key: "v", label: "Объем тела V (м³)" }], calc: (v) => `Fа = ${(v.r * 9.8 * v.v).toFixed(2)} Н` },
                       { id: "a7", math: "A = F · S", desc: "Механическая работа", inputs: [{ key: "f", label: "Сила F (Н)" }, { key: "s", label: "Путь S (м)" }], calc: (v) => `A = ${(v.f * v.s).toFixed(2)} Дж` },
                       { id: "n7", math: "N = A / t", desc: "Мощность механизма", inputs: [{ key: "a", label: "Работа A (Дж)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `N = ${(v.a / v.t).toFixed(2)} Вт` }
@@ -473,11 +647,11 @@ font-size: 12px;
                 grade: "8 класс (Теплота и электричество)",
                 topics: [
                   {
-                    name: "10 главных формул 8 класса",
+                    name: "Главные формулы 8 класса",
                     formulas: [
-                      { id: "q1_8", math: "Q = c · m · Δt", desc: "Теплота при нагревании/охлаждении", inputs: [{ key: "c", label: "Теплоемкость c" }, { key: "m", label: "Масса m (кг)" }, { key: "dt", label: "Разность темп. Δt (°C)" }], calc: (v) => `Q = ${(v.c * v.m * v.dt).toFixed(1)} Дж` },
+                      { id: "q1_8", math: "Q = c · m · Δt", desc: "Теплота при нагревании", inputs: [{ key: "c", label: "Теплоемкость c" }, { key: "m", label: "Масса m (кг)" }, { key: "dt", label: "Разность темп. Δt (°C)" }], calc: (v) => `Q = ${(v.c * v.m * v.dt).toFixed(1)} Дж` },
                       { id: "q2_8", math: "Q = q · m", desc: "Теплота сгорания топлива", inputs: [{ key: "q", label: "Уд. теплота сгорания q" }, { key: "m", label: "Масса топлива m (кг)" }], calc: (v) => `Q = ${(v.q * v.m).toFixed(1)} Дж` },
-                      { id: "q3_8", math: "Q = λ · m", desc: "Теплота плавления / кристаллизации", inputs: [{ key: "l", label: "Уд. теплота плавления λ" }, { key: "m", label: "Масса m (кг)" }], calc: (v) => `Q = ${(v.l * v.m).toFixed(1)} Дж` },
+                      { id: "q3_8", math: "Q = λ · m", desc: "Теплота плавления", inputs: [{ key: "l", label: "Уд. теплота плавления λ" }, { key: "m", label: "Масса m (кг)" }], calc: (v) => `Q = ${(v.l * v.m).toFixed(1)} Дж` },
                       { id: "q4_8", math: "Q = L · m", desc: "Теплота парообразования", inputs: [{ key: "l", label: "Уд. теплота парообр. L" }, { key: "m", label: "Масса m (кг)" }], calc: (v) => `Q = ${(v.l * v.m).toFixed(1)} Дж` },
                       { id: "i8", math: "I = q / t", desc: "Сила электрического тока", inputs: [{ key: "q", label: "Заряд q (Кл)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `I = ${(v.q / v.t).toFixed(3)} А` },
                       { id: "u8", math: "U = A / q", desc: "Электрическое напряжение", inputs: [{ key: "a", label: "Работа тока A (Дж)" }, { key: "q", label: "Заряд q (Кл)" }], calc: (v) => v.q === 0 ? "q ≠ 0" : `U = ${(v.a / v.q).toFixed(2)} В` },
@@ -490,19 +664,19 @@ font-size: 12px;
                 ]
               },
               {
-                grade: "9 класс (Законы движения и волны)",
+                grade: "9 класс (Движение, энергия и поле)",
                 topics: [
                   {
-                    name: "8 главных формул 9 класса",
+                    name: "Главные формулы 9 класса",
                     formulas: [
-                      { id: "a9", math: "a = (v - v₀) / t", desc: "Ускорение при равноускоренном движении", inputs: [{ key: "v", label: "Конечная скор. v (м/с)" }, { key: "v0", label: "Начальная скор. v₀ (м/с)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `a = ${((v.v - v.v0) / v.t).toFixed(2)} м/с²` },
+                      { id: "a9", math: "a = (v - v₀) / t", desc: "Ускорение тела", inputs: [{ key: "v", label: "Конечная скор. v (м/с)" }, { key: "v0", label: "Начальная скор. v₀ (м/с)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `a = ${((v.v - v.v0) / v.t).toFixed(2)} м/с²` },
                       { id: "s9", math: "S = v₀·t + (a·t²)/2", desc: "Путь при равноускоренном движении", inputs: [{ key: "v0", label: "Нач. скорость v₀ (м/с)" }, { key: "a", label: "Ускорение a (м/с²)" }, { key: "t", label: "Время t (с)" }], calc: (v) => `S = ${(v.v0 * v.t + (v.a * v.t * v.t) / 2).toFixed(2)} м` },
                       { id: "f9", math: "F = m · a", desc: "Второй закон Ньютона", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "a", label: "Ускорение a (м/с²)" }], calc: (v) => `F = ${(v.m * v.a).toFixed(2)} Н` },
                       { id: "p9", math: "p = m · v", desc: "Импульс тела", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "v", label: "Скорость v (м/с)" }], calc: (v) => `p = ${(v.m * v.v).toFixed(2)} кг·м/с` },
                       { id: "ek9", math: "Eк = (m · v²) / 2", desc: "Кинетическая энергия", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "v", label: "Скорость v (м/с)" }], calc: (v) => `Eк = ${((v.m * v.v * v.v) / 2).toFixed(2)} Дж` },
                       { id: "ep9", math: "Eп = m · g · h", desc: "Потенциальная энергия", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "h", label: "Высота h (м)" }], calc: (v) => `Eп = ${(v.m * 9.8 * v.h).toFixed(2)} Дж` },
-                      { id: "fa9", math: "Fамп = B · I · l", desc: "Сила Ампера (магнитное поле)", inputs: [{ key: "b", label: "Магн. индукция B (Тл)" }, { key: "i", label: "Ток I (А)" }, { key: "l", label: "Длина проводника l (м)" }], calc: (v) => `Fамп = ${(v.b * v.i * v.l).toFixed(3)} Н` },
-                      { id: "lam9", math: "λ = v / ν", desc: "Длина волны через скорость и частоту", inputs: [{ key: "v", label: "Скорость волны v (м/с)" }, { key: "nu", label: "Частота ν (Гц)" }], calc: (v) => v.nu === 0 ? "ν ≠ 0" : `λ = ${(v.v / v.nu).toFixed(3)} м` }
+                      { id: "fa9", math: "Fамп = B · I · l", desc: "Сила Ампера", inputs: [{ key: "b", label: "Индукция B (Тл)" }, { key: "i", label: "Ток I (А)" }, { key: "l", label: "Длина проводника l (м)" }], calc: (v) => `Fамп = ${(v.b * v.i * v.l).toFixed(3)} Н` },
+                      { id: "lam9", math: "λ = v / ν", desc: "Длина волны", inputs: [{ key: "v", label: "Скорость волны v (м/с)" }, { key: "nu", label: "Частота ν (Гц)" }], calc: (v) => v.nu === 0 ? "ν ≠ 0" : `λ = ${(v.v / v.nu).toFixed(3)} м` }
                     ]
                   }
                 ]
@@ -510,19 +684,15 @@ font-size: 12px;
             ]
           },
           {
-            id: "theory",
-            title: "📖 Теория и конспекты",
+            id: "phys-theory",
+            title: "Теория и конспекты",
             classes: [
               {
                 grade: "7 класс",
                 topics: [
                   {
                     name: "Механическое движение и виды энергии",
-                    text: "<b>Механическое движение</b> — это изменение положения тела в пространстве относительно других тел с течением времени. Бывает равномерным (скорость постоянна) и неравномерным.<br><br><b>Механическая энергия</b> делится на два вида:<br>1) <b>Кинетическая энергия (Eк)</b> — энергия движения. Чем быстрее летит тело и чем больше его масса, тем выше Eк.<br>2) <b>Потенциальная энергия (Eп)</b> — энергия взаимодействия (например, тела, поднятого над Землей, или сжатой пружины)."
-                  },
-                  {
-                    name: "Силы в природе и давление",
-                    text: "<b>Сила тяжести</b> притягивает все тела к Земле. <b>Сила трения</b> возникает при соприкосновении поверхностей и всегда направлена против движения. <b>Сила Архимеда</b> выталкивает погруженное в жидкость или газ тело вверх и равна весу вытесненной жидкости."
+                    text: "<b>Механическое движение</b> — изменение положения тела в пространстве относительно других тел с течением времени.<br><br><b>Механическая энергия</b> делится на кинетическую (энергию движения, Eк) и потенциальную (энергию взаимодействия тел или частей тела, Eп)."
                   }
                 ]
               },
@@ -530,12 +700,12 @@ font-size: 12px;
                 grade: "8 класс",
                 topics: [
                   {
-                    name: "Виды теплопередачи (чем они отличаются)",
-                    text: "Изменить внутреннюю энергию тела без совершения работы можно тремя способами теплопередачи:<br><br>1) <b>Теплопроводность</b> — перенос энергии от более нагретых частиц тела к менее нагретым (например, нагревается металлическая ложка в горячем чае). Вещество при этом не переносится.<br>2) <b>Конвекция</b> — перенос энергии самими струями жидкости или газа (теплый воздух поднимается вверх от батареи, холодный опускается вниз). В твердых телах и вакууме невозможна!<br>3) <b>Излучение</b> — перенос энергии электромагнитными волнами. Единственный способ, который работает даже в полном вакууме (так Солнце греет Землю)."
+                    name: "Виды теплопередачи",
+                    text: "1) <b>Теплопроводность</b> — передача энергии от нагретых частиц к холодным без переноса вещества.<br>2) <b>Конвекция</b> — перенос энергии струями жидкости или газа (в твердых телах и вакууме невозможна).<br>3) <b>Излучение</b> — перенос энергии волнами, работает даже в полном вакууме."
                   },
                   {
-                    name: "Электрический ток и соединения проводников",
-                    text: "<b>Последовательное соединение:</b> сила тока во всех приборах одинакова (I = I₁ = I₂), а общее напряжение складывается (U = U₁ + U₂). Если перегорит одна лампочка, погаснет вся цепь.<br><br><b>Параллельное соединение:</b> напряжение на всех ветвях одинаково (U = U₁ = U₂), а общая сила тока равна сумме токов в ветвях. Именно так подключены все розетки в квартире."
+                    name: "Электрический ток и соединения",
+                    text: "<b>Последовательное соединение:</b> сила тока одинакова (I = I₁ = I₂), напряжение складывается (U = U₁ + U₂).<br><b>Параллельное соединение:</b> напряжение одинаково (U = U₁ = U₂), общий ток равен сумме токов в ветвях."
                   }
                 ]
               },
@@ -544,50 +714,155 @@ font-size: 12px;
                 topics: [
                   {
                     name: "Законы Ньютона и импульс",
-                    text: "<b>Первый закон Ньютона (инерция):</b> существуют системы отсчета, в которых тело сохраняет состояние покоя или равномерного прямолинейного движения, если на него не действуют другие силы.<br><br><b>Второй закон Ньютона:</b> ускорение тела прямо пропорционально равнодействующей всех сил и обратно пропорционально массе (a = F / m).<br><br><b>Третий закон Ньютона:</b> тела действуют друг на друга с силами, равными по модулю и противоположными по направлению."
+                    text: "<b>I закон:</b> тело покоится или движется равномерно прямолинейно, если действие сил скомпенсировано.<br><b>II закон:</b> ускорение прямо пропорционально силе и обратно пропорционально массе (a = F/m).<br><b>III закон:</b> силы действия и противодействия равны по модулю и противоположны по направлению."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "school-math",
+        title: "Математика",
+        desc: "База 1–6 кл., Алгебра и Геометрия (7–9 классы)",
+        categories: [
+          {
+            id: "math-formulas",
+            title: "Формулы и калькуляторы",
+            classes: [
+              {
+                grade: "1–4 классы (Начальная база)",
+                topics: [
+                  {
+                    name: "Периметр, площадь и движение",
+                    formulas: [
+                      { id: "m1_s", math: "S = v · t", desc: "Пройденный путь", inputs: [{ key: "v", label: "Скорость v" }, { key: "t", label: "Время t" }], calc: (v) => `Путь S = ${(v.v * v.t).toFixed(2)}` },
+                      { id: "m1_p", math: "P = 2 · (a + b)", desc: "Периметр прямоугольника", inputs: [{ key: "a", label: "Длина a" }, { key: "b", label: "Ширина b" }], calc: (v) => `Периметр P = ${(2 * (v.a + v.b)).toFixed(2)}` },
+                      { id: "m1_sq", math: "S = a · b", desc: "Площадь прямоугольника", inputs: [{ key: "a", label: "Длина a" }, { key: "b", label: "Ширина b" }], calc: (v) => `Площадь S = ${(v.a * v.b).toFixed(2)}` }
+                    ]
+                  }
+                ]
+              },
+              {
+                grade: "5–6 классы (Окружность и проценты)",
+                topics: [
+                  {
+                    name: "Круг, окружность и проценты",
+                    formulas: [
+                      { id: "m5_c", math: "C = 2 · π · R", desc: "Длина окружности (π ≈ 3.14)", inputs: [{ key: "r", label: "Радиус R" }], calc: (v) => `Длина C = ${(2 * Math.PI * v.r).toFixed(2)}` },
+                      { id: "m5_s", math: "S = π · R²", desc: "Площадь круга", inputs: [{ key: "r", label: "Радиус R" }], calc: (v) => `Площадь S = ${(Math.PI * v.r * v.r).toFixed(2)}` },
+                      { id: "m5_pct", math: "X = A · (p / 100)", desc: "Нахождение p процентов от числа A", inputs: [{ key: "a", label: "Число A" }, { key: "p", label: "Процент p (%)" }], calc: (v) => `Результат = ${(v.a * v.p / 100).toFixed(3)}` }
+                    ]
+                  }
+                ]
+              },
+              {
+                grade: "7 класс (Алгебра: ФСУ и степени)",
+                topics: [
+                  {
+                    name: "Формулы сокращённого умножения (ФСУ)",
+                    formulas: [
+                      { id: "fsu1", math: "(a + b)² = a² + 2ab + b²", desc: "Квадрат суммы", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `Результат = ${Math.pow(v.a + v.b, 2).toFixed(2)}` },
+                      { id: "fsu2", math: "(a - b)² = a² - 2ab + b²", desc: "Квадрат разности", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `Результат = ${Math.pow(v.a - v.b, 2).toFixed(2)}` },
+                      { id: "fsu3", math: "a² - b² = (a - b)(a + b)", desc: "Разность квадратов", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `Результат = ${(v.a * v.a - v.b * v.b).toFixed(2)}` },
+                      { id: "fsu4", math: "a³ ± b³ = (a ± b)(a² ∓ ab + b²)", desc: "Сумма кубов (a³ + b³)", inputs: [{ key: "a", label: "Число a" }, { key: "b", label: "Число b" }], calc: (v) => `a³ + b³ = ${(Math.pow(v.a, 3) + Math.pow(v.b, 3)).toFixed(2)}` }
+                    ]
+                  }
+                ]
+              },
+              {
+                grade: "8 класс (Дискриминант, Пифагор и площади)",
+                topics: [
+                  {
+                    name: "Квадратные уравнения (ax² + bx + c = 0)",
+                    formulas: [
+                      {
+                        id: "disc8",
+                        math: "D = b² - 4ac",
+                        desc: "Решатель квадратного уравнения (D, x₁, x₂)",
+                        inputs: [{ key: "a", label: "Коэффициент a" }, { key: "b", label: "Коэффициент b" }, { key: "c", label: "Коэффициент c" }],
+                        calc: (v) => {
+                          if (v.a === 0) return "a не может быть 0";
+                          const d = v.b * v.b - 4 * v.a * v.c;
+                          if (d < 0) return `D = ${d.toFixed(2)} (Корней нет)`;
+                          if (d === 0) return `D = 0 | Один корень: x = ${(-v.b / (2 * v.a)).toFixed(3)}`;
+                          const x1 = (-v.b + Math.sqrt(d)) / (2 * v.a);
+                          const x2 = (-v.b - Math.sqrt(d)) / (2 * v.a);
+                          return `D = ${d.toFixed(2)} | x₁ = ${x1.toFixed(3)}; x₂ = ${x2.toFixed(3)}`;
+                        }
+                      }
+                    ]
                   },
                   {
-                    name: "Электромагнитная индукция и волны",
-                    text: "<b>Явление электромагнитной индукции (открыто Фарадеем):</b> при всяком изменении магнитного потока, пронизывающего замкнутый контур, в нем возникает индукционный электрический ток. На этом принципе работают все генераторы на электростанциях."
+                    name: "Геометрия: Теорема Пифагора и площади",
+                    formulas: [
+                      { id: "pif8", math: "c = √(a² + b²)", desc: "Гипотенуза прямоугольного треугольника", inputs: [{ key: "a", label: "Катет a" }, { key: "b", label: "Катет b" }], calc: (v) => `Гипотенуза c = ${Math.sqrt(v.a*v.a + v.b*v.b).toFixed(3)}` },
+                      { id: "str8", math: "S = (a · h) / 2", desc: "Площадь треугольника", inputs: [{ key: "a", label: "Основание a" }, { key: "h", label: "Высота h" }], calc: (v) => `Площадь S = ${(0.5 * v.a * v.h).toFixed(2)}` },
+                      { id: "strap8", math: "S = ((a + b) / 2) · h", desc: "Площадь трапеции", inputs: [{ key: "a", label: "Основание a" }, { key: "b", label: "Основание b" }, { key: "h", label: "Высота h" }], calc: (v) => `Площадь S = ${(((v.a + v.b) / 2) * v.h).toFixed(2)}` }
+                    ]
+                  }
+                ]
+              },
+              {
+                grade: "9 класс (Прогрессии и тригонометрия)",
+                topics: [
+                  {
+                    name: "Арифметическая и геометрическая прогрессии",
+                    formulas: [
+                      { id: "ap9", math: "aₙ = a₁ + d · (n - 1)", desc: "n-й член арифметической прогрессии", inputs: [{ key: "a1", label: "Первый член a₁" }, { key: "d", label: "Разность d" }, { key: "n", label: "Номер n" }], calc: (v) => `aₙ = ${(v.a1 + v.d * (v.n - 1)).toFixed(2)}` },
+                      { id: "gp9", math: "bₙ = b₁ · q^(n - 1)", desc: "n-й член геометрической прогрессии", inputs: [{ key: "b1", label: "Первый член b₁" }, { key: "q", label: "Знаменатель q" }, { key: "n", label: "Номер n" }], calc: (v) => `bₙ = ${(v.b1 * Math.pow(v.q, v.n - 1)).toFixed(2)}` }
+                    ]
                   }
                 ]
               }
             ]
           },
           {
-            id: "tasks",
-            title: "🎯 Задачи с проверкой ответа",
+            id: "math-theory",
+            title: "Теория, правила и теоремы",
             classes: [
               {
-                grade: "7 класс",
+                grade: "1–6 классы (Арифметика и дроби)",
                 topics: [
                   {
-                    name: "Задача №1. Плотность и масса",
-                    question: "Определите массу алюминиевого бруска объемом 0,02 м³, если плотность алюминия 2700 кг/м³. (В ответ впишите только число в кг)",
-                    answer: 54,
-                    solution: "<b>Решение:</b> m = ρ · V = 2700 · 0,02 = <b>54 кг</b>."
+                    name: "Дроби, модули и правила знаков",
+                    text: "<b>Модуль числа |a|</b> — расстояние от начала отсчета до точки на прямой. Модуль всегда неотрицателен (|-5| = 5).<br><br><b>Сложение дробей:</b> приводим к общему знаменателю, складываем числители. <b>Деление дробей:</b> умножаем на обратную дробь."
                   }
                 ]
               },
               {
-                grade: "8 класс",
+                grade: "7 класс (Степени и треугольники)",
                 topics: [
                   {
-                    name: "Задача №2. Закон Ома",
-                    question: "Напряжение на участке цепи 12 В, сопротивление резистора 4 Ом. Чему равна сила тока? (В ответ впишите только число в Амперах)",
-                    answer: 3,
-                    solution: "<b>Решение:</b> I = U / R = 12 / 4 = <b>3 А</b>."
+                    name: "Свойства степеней (Алгебра)",
+                    text: "• <b>aⁿ · aᵐ = aⁿ⁺ᵐ</b> (при умножении показатели складываются)<br>• <b>aⁿ / aᵐ = aⁿ⁻ᵐ</b> (при делении вычитаются)<br>• <b>(aⁿ)ᵐ = aⁿ·ᵐ</b> (при возведении в степень перемножаются)<br>• <b>a⁰ = 1</b> (для любого a ≠ 0)."
+                  },
+                  {
+                    name: "Признаки равенства и сумма углов треугольника (Геометрия)",
+                    text: "<b>Сумма углов треугольника</b> равна <b>180°</b>.<br><br><b>Признаки равенства:</b><br>1) По двум сторонам и углу между ними.<br>2) По стороне и двум прилежащим углам.<br>3) По трем сторонам."
                   }
                 ]
               },
               {
-                grade: "9 класс",
+                grade: "8 класс (Теорема Виета и четырехугольники)",
                 topics: [
                   {
-                    name: "Задача №3. Кинетическая энергия",
-                    question: "Тело массой 4 кг движется со скоростью 5 м/с. Чему равна его кинетическая энергия? (В ответ впишите только число в Дж)",
-                    answer: 50,
-                    solution: "<b>Решение:</b> Eк = (m · v²) / 2 = (4 · 25) / 2 = <b>50 Дж</b>."
+                    name: "Теорема Виета",
+                    text: "Для уравнения <b>x² + px + q = 0</b>: сумма корней <b>x₁ + x₂ = -p</b>, произведение корней <b>x₁ · x₂ = q</b>."
+                  },
+                  {
+                    name: "Параллелограмм и ромб",
+                    text: "<b>Параллелограмм:</b> противоположные стороны и углы равны; диагонали точкой пересечения делятся пополам.<br><b>Ромб:</b> параллелограмм с равными сторонами; его диагонали перпендикулярны и делят углы пополам."
+                  }
+                ]
+              },
+              {
+                grade: "9 класс (Тригонометрия)",
+                topics: [
+                  {
+                    name: "Синус, косинус и тангенс",
+                    text: "• <b>sin α</b> — противолежащий катет / гипотенуза.<br>• <b>cos α</b> — прилежащий катет / гипотенуза.<br>• <b>tg α</b> — противолежащий катет / прилежащий катет.<br>• Основное тождество: <b>sin²α + cos²α = 1</b>."
                   }
                 ]
               }
@@ -602,22 +877,22 @@ font-size: 12px;
         categories: [
           {
             id: "space-structure",
-            title: "🛠 Общее устройство ракеты",
+            title: "Общее устройство ракеты",
             classes: [
               {
                 grade: "Конструкция ракетоносителей",
                 topics: [
                   {
-                    name: "Зачем нужны ступени и схемы их соединения",
-                    text: "<b>Многоступенчатая ракета</b> нужна для того, чтобы не тащить в космос пустые тяжелые топливные баки. Когда топливо первой ступени выгорает, она отстреливается, и следующая ступень разгоняет уже гораздо более легкую ракету.<br><br><b>Две главные схемы соединения ступеней:</b><br>1) <b>Поперечная (тандемная):</b> ступени ставят строго друг на друга (как в ракете «Ангара-1.2» или «Сатурн-5»).<br>2) <b>Продольная (пакетная):</b> боковые ускорители («морковки») крепятся по бокам вокруг центрального блока (как у легендарной ракеты «Союз» или тяжелой «Ангары-А5»). Все двигатели первой ступени запускаются одновременно на Земле."
+                    name: "Ступени и схемы их соединения",
+                    text: "<b>Многоступенчатая ракета</b> сбрасывает пустые топливные баки по мере выгорания топлива.<br><br><b>Две схемы соединения:</b><br>1) <b>Поперечная (тандемная):</b> ступени ставятся друг на друга («Ангара-1.2»).<br>2) <b>Продольная (пакетная):</b> боковые ускорители крепятся вокруг центрального блока («Союз», «Ангара-А5»)."
                   },
                   {
                     name: "Типы ракетных двигателей (ЖРД и РДТТ)",
-                    text: "Ракетный двигатель не берет кислород из воздуха — он везет и <b>горючее</b>, и <b>окислитель</b> с собой, поэтому работает в вакууме.<br><br>1) <b>ЖРД (Жидкостный ракетный двигатель):</b> использует жидкое топливо (например, керосин + жидкий кислород, или жидкий водород). Плюсы: огромная эффективность и возможность регулировать тягу, выключать и снова запускать двигатель в полете.<br>2) <b>РДТТ (Твердотопливный двигатель):</b> внутри корпуса сразу залита твердая топливная шашка. Плюсы: простота, надежность и мгновенный старт. Минус: если его зажечь, остановить горение до полного выгорания топлива уже нельзя."
+                    text: "1) <b>ЖРД (Жидкостный):</b> работает на жидком горючем и окислителе; тягу можно регулировать, выключать и запускать повторно.<br>2) <b>РДТТ (Твердотопливный):</b> внутри залита твердая топливная шашка; прост и надежен, но после запуска его нельзя выключить до выгорания."
                   },
                   {
                     name: "Головной обтекатель и полезная нагрузка",
-                    text: "На самом верху ракеты под <b>головным обтекателем</b> (сбросным защитным конусом) прячется <b>полезная нагрузка</b> — спутник, космический корабль или межпланетная станция. Как только ракета проходит плотные слои атмосферы (на высоте около 100–120 км), створки обтекателя раскрываются и сбрасываются, чтобы не мешать выведению аппарата на орбиту."
+                    text: "Под <b>головным обтекателем</b> находится спутник или корабль. После прохождения плотных слоев атмосферы створки обтекателя сбрасываются."
                   }
                 ]
               }
@@ -625,26 +900,26 @@ font-size: 12px;
           },
           {
             id: "space-formulas",
-            title: "🚀 Формулы ракетостроения",
+            title: "Формулы ракетостроения",
             classes: [
               {
                 grade: "Орбитальная механика",
                 topics: [
                   {
-                    name: "Космические скорости и формула Циолковского",
+                    name: "Формула Циолковского и космическая скорость",
                     formulas: [
                       {
                         id: "tsiolkovsky",
                         math: "V = I · ln(M₀ / M₁)",
-                        desc: "Формула Циолковского (идеальная скорость ракеты)",
+                        desc: "Формула Циолковского (скорость ракеты)",
                         inputs: [{ key: "isp", label: "Скорость газов I (м/с)" }, { key: "m0", label: "Стартовая масса M₀ (кг)" }, { key: "m1", label: "Конечная масса M₁ (кг)" }],
                         calc: (v) => (v.m1 <= 0 || v.m0 < v.m1) ? "M₀ должно быть > M₁" : `V = ${(v.isp * Math.log(v.m0 / v.m1)).toFixed(1)} м/с`
                       },
                       {
                         id: "v1_space",
                         math: "v₁ = √(G · M / R)",
-                        desc: "Первая космическая скорость для планеты",
-                        inputs: [{ key: "m", label: "Масса планеты M (в 10²⁴ кг, Земля=5.97)" }, { key: "r", label: "Радиус орбиты R (км, Земля=6371)" }],
+                        desc: "Первая космическая скорость",
+                        inputs: [{ key: "m", label: "Масса планеты (в 10²⁴ кг, Земля=5.97)" }, { key: "r", label: "Радиус орбиты R (км, Земля=6371)" }],
                         calc: (v) => v.r <= 0 ? "R > 0" : `v₁ = ${(Math.sqrt((6.674e-11 * v.m * 1e24) / (v.r * 1000)) / 1000).toFixed(2)} км/с`
                       }
                     ]
@@ -655,18 +930,18 @@ font-size: 12px;
           },
           {
             id: "space-history",
-            title: "🛰 История космонавтики и миссии",
+            title: "История космонавтики и миссии",
             classes: [
               {
                 grade: "Ракетоносители и планетарная защита",
                 topics: [
                   {
                     name: "«Космос-3М» и «Ангара»",
-                    text: "<b>«Космос-3М»</b> — один из самых надежных легких ракетоносителей в истории (более 440 пусков), серийно выпускавшийся в Омске на ПО «Полёт».<br><br><b>«Ангара»</b> — современное российское семейство экологически чистых ракет (работают на керосине и жидком кислороде), собираемых из универсальных ракетных модулей (УРМ)."
+                    text: "<b>«Космос-3М»</b> и модульная ракета <b>«Ангара»</b> (из универсальных ракетных модулей УРМ) связаны с омским ПО «Полёт»."
                   },
                   {
                     name: "Миссия DART",
-                    text: "<b>DART</b> — первый эксперимент человечества по отклонению опасного астероида кинетическим ударом. В сентябре 2022 года аппарат врезался в астероид Диморф, передав ему свой импульс и изменив орбиту."
+                    text: "<b>DART</b> — эксперимент по изменению орбиты астероида (Диморф) с помощью кинетического удара космического аппарата."
                   }
                 ]
               }
@@ -675,6 +950,55 @@ font-size: 12px;
         ]
       }
     ];
+    const TASKS_DATA = [
+      {
+        subject: "Физика (7–9 классы)",
+        items: [
+          {
+            name: "Задача 1. Плотность и масса (7 кл.)",
+            question: "Определите массу алюминиевого бруска объемом 0,02 м³, если плотность алюминия 2700 кг/м³. (Ответ в кг)",
+            answer: 54,
+            solution: "m = ρ · V = 2700 · 0,02 = <b>54 кг</b>."
+          },
+          {
+            name: "Задача 2. Закон Ома (8 кл.)",
+            question: "Напряжение на участке цепи 12 В, сопротивление резистора 4 Ом. Чему равна сила тока? (Ответ в А)",
+            answer: 3,
+            solution: "I = U / R = 12 / 4 = <b>3 А</b>."
+          },
+          {
+            name: "Задача 3. Кинетическая энергия (9 кл.)",
+            question: "Тело массой 4 кг движется со скоростью 5 м/с. Чему равна его кинетическая энергия? (Ответ в Дж)",
+            answer: 50,
+            solution: "Eк = (m · v²) / 2 = (4 · 25) / 2 = <b>50 Дж</b>."
+          }
+        ]
+      },
+      {
+        subject: "Математика (5–9 классы)",
+        items: [
+          {
+            name: "Задача 1. Проценты (6 кл.)",
+            question: "Найдите 25% от числа 160.",
+            answer: 40,
+            solution: "160 · 0,25 = <b>40</b>."
+          },
+          {
+            name: "Задача 2. Теорема Пифагора (8 кл.)",
+            question: "Катеты прямоугольного треугольника равны 6 см и 8 см. Найдите гипотенузу. (Ответ в см)",
+            answer: 10,
+            solution: "c = √(6² + 8²) = √(36 + 64) = √100 = <b>10 см</b>."
+          },
+          {
+            name: "Задача 3. Дискриминант (8 кл.)",
+            question: "Найдите дискриминант квадратного уравнения: x² - 5x + 6 = 0.",
+            answer: 1,
+            solution: "D = b² - 4ac = (-5)² - 4 · 1 · 6 = 25 - 24 = <b>1</b>."
+          }
+        ]
+      }
+    ];
+
     function renderApp() {
       const root = document.getElementById("app-root");
       root.innerHTML = APP_DATA.map((section, sIdx) => `
@@ -735,18 +1059,6 @@ font-size: 12px;
         `).join("");
       }
       if (topic.text) innerHtml += `<p>${topic.text}</p>`;
-      if (topic.question) {
-        innerHtml += `
-          <p>${topic.question}</p>
-          <div class="task-check-row">
-            <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
-            <button class="task-check-btn" onclick="checkTask('${uid}', ${topic.answer})">Проверить</button>
-          </div>
-          <div class="task-feedback" id="fb-${uid}"></div>
-          <button class="task-answer-btn" onclick="toggleSimple('sol-${uid}')">Показать решение</button>
-          <div class="task-solution" id="sol-${uid}">${topic.solution}</div>
-        `;
-      }
       return `
         <div class="topic-card">
           <div class="topic-header" onclick="toggleBlock('top-${uid}', this)">
@@ -758,20 +1070,55 @@ font-size: 12px;
       `;
     }
 
+    function renderTasks() {
+      const tRoot = document.getElementById("tasks-root");
+      tRoot.innerHTML = TASKS_DATA.map((group, gIdx) => `
+        <div class="main-section">
+          <button class="sub-card-btn" onclick="toggleBlock('tgrp-${gIdx}', this)">
+            <span>${group.subject}</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content" id="tgrp-${gIdx}">
+            ${group.items.map((item, iIdx) => {
+              const uid = `t-${gIdx}-${iIdx}`;
+              return `
+                <div class="topic-card">
+                  <div class="topic-header" onclick="toggleBlock('titem-${uid}', this)">
+                    <span>${item.name}</span>
+                    <span class="arrow">▼</span>
+                  </div>
+                  <div class="topic-body" id="titem-${uid}">
+                    <p>${item.question}</p>
+                    <div class="task-check-row">
+                      <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
+                      <button class="task-check-btn" onclick="checkTask('${uid}', ${item.answer})">Проверить</button>
+                    </div>
+                    <div class="task-feedback" id="fb-${uid}"></div>
+                    <button class="task-answer-btn" onclick="toggleSimple('sol-${uid}')">Показать решение</button>
+                    <div class="task-solution" id="sol-${uid}">${item.solution}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
     function checkTask(uid, rightAnswer) {
       const userVal = parseFloat(document.getElementById(`ans-${uid}`).value);
       const fb = document.getElementById(`fb-${uid}`);
       if (isNaN(userVal)) {
         fb.style.color = "#f59e0b";
-        fb.innerText = "⚠️ Введите число!";
+        fb.innerText = "Введите число!";
         return;
       }
       if (Math.abs(userVal - rightAnswer) < 0.01) {
         fb.style.color = "#10b981";
-        fb.innerText = "✅ Верно! Отличная работа!";
+        fb.innerText = "Верно! Отличная работа!";
       } else {
         fb.style.color = "#ef4444";
-        fb.innerText = "❌ Неверно, попробуй пересчитать!";
+        fb.innerText = "Неверно, попробуй пересчитать!";
       }
     }
 
@@ -804,28 +1151,93 @@ font-size: 12px;
       }
       document.getElementById(`res-${uid}-${fIdx}`).innerText = targetFormula.calc(vals);
     }
-function toggleTheme() {
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      document.getElementById(`nav-${tabName}`).classList.add("active");
+    }
+
+    let scExpression = "";
+
+    function scAdd(val) {
+      scExpression += val;
+      document.getElementById("sc-expr").innerText = scExpression.replace(/\*/g, "×").replace(/\//g, "÷");
+    }
+
+    function scClear() {
+      scExpression = "";
+      document.getElementById("sc-expr").innerText = "";
+      document.getElementById("sc-val").innerText = "0";
+      document.getElementById("sc-frac").innerText = "";
+    }
+
+    function scBack() {
+      scExpression = scExpression.slice(0, -1);
+      document.getElementById("sc-expr").innerText = scExpression.replace(/\*/g, "×").replace(/\//g, "÷");
+    }
+
+    function toFraction(decimal) {
+      if (Number.isInteger(decimal) || !isFinite(decimal)) return "";
+      const tolerance = 1.0E-6;
+      let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
+      let b = Math.abs(decimal);
+      do {
+        let a = Math.floor(b);
+        let aux = h1; h1 = a * h1 + h2; h2 = aux;
+        aux = k1; k1 = a * k1 + k2; k2 = aux;
+        b = 1 / (b - a);
+      } while (Math.abs(Math.abs(decimal) - h1 / k1) > Math.abs(decimal) * tolerance && k1 < 1000);
+      if (k1 > 1 && k1 < 1000) {
+        const sign = decimal < 0 ? "-" : "";
+        return `Обыкновенная дробь: ${sign}${h1}/${k1}`;
+      }
+      return "";
+    }
+
+    function scEval() {
+      if (!scExpression) return;
+      try {
+        const prepared = scExpression
+          .replace(/\^/g, "**")
+          .replace(/sqrt\(/g, "Math.sqrt(");
+        const result = Function('"use strict";return (' + prepared + ')')();
+        if (typeof result === "number" && !isNaN(result)) {
+          const rounded = Number(result.toFixed(6));
+          document.getElementById("sc-val").innerText = rounded;
+          document.getElementById("sc-frac").innerText = toFraction(rounded);
+        } else {
+          document.getElementById("sc-val").innerText = "Ошибка";
+          document.getElementById("sc-frac").innerText = "";
+        }
+      } catch (e) {
+        document.getElementById("sc-val").innerText = "Ошибка";
+        document.getElementById("sc-frac").innerText = "";
+      }
+    }
+
+    function toggleTheme() {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
       localStorage.setItem("fizlab_theme", isDark ? "dark" : "light");
-      document.getElementById("themeToggle").innerText = isDark ? "☀️ Свет" : "🌙 Тема";
+      document.getElementById("themeToggle").innerText = isDark ? "Светлая" : "Тёмная";
     }
 
     function toggleStyle() {
       document.body.classList.toggle("duo");
       const isDuo = document.body.classList.contains("duo");
       localStorage.setItem("fizlab_style", isDuo ? "duo" : "neon");
-      document.getElementById("styleToggle").innerText = isDuo ? "🎮 Duo" : "🎨 Неон";
+      document.getElementById("styleToggle").innerText = isDuo ? "Duo" : "Неон";
     }
 
-    // Восстанавливаем сохраненную тему и стиль при открытии
     if (localStorage.getItem("fizlab_theme") === "dark") {
       document.body.classList.add("dark");
-      document.getElementById("themeToggle").innerText = "☀️ Свет";
+      document.getElementById("themeToggle").innerText = "Светлая";
     }
     if (localStorage.getItem("fizlab_style") === "duo") {
       document.body.classList.add("duo");
-      document.getElementById("styleToggle").innerText = "🎮 Duo";
+      document.getElementById("styleToggle").innerText = "Duo";
     }
 
     if ("serviceWorker" in navigator) {
@@ -835,7 +1247,7 @@ function toggleTheme() {
     }
 
     renderApp();
-
+    renderTasks();
   </script>
 </body>
 </html>
