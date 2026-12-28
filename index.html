@@ -716,10 +716,24 @@
       document.getElementById(`res-${uid}-${fIdx}`).innerText = targetFormula.calc(vals);
     }
 
-    function toggleTheme() {
+   function toggleTheme() {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("fizlab_theme", isDark ? "dark" : "light");
       document.getElementById("themeToggle").innerText = isDark ? "☀️ Светлая" : "🌙 Тема";
+    }
+
+    // Автоматически восстанавливаем выбранную тему при входе
+    if (localStorage.getItem("fizlab_theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("themeToggle").innerText = "☀️ Светлая";
+    }
+
+    // Регистрация офлайн-кэша (Service Worker) для мгновенной загрузки
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
 
     renderApp();
