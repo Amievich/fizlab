@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fizlab-v42';
+const CACHE_NAME = 'fizlab-v99';
 const ASSETS = [
   './',
   './index.html'
