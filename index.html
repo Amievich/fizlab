@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ФизЛаб — Физика, Математика и Космос</title>
-  <link rel="icon" type="image/png" href="/fizlab/logo.png?v=8" />
-  <link rel="apple-touch-icon" href="/fizlab/logo.png?v=8" />
+  <title>Смартик — Физика, Математика и Космос</title>
+  <link rel="icon" type="image/png" href="/smartik/logo.png?v=8" />
+  <link rel="apple-touch-icon" href="/smartik/logo.png?v=8" />
   <style>
     :root {
       --bg-color: #ffffff;
@@ -1220,22 +1220,22 @@
     function toggleTheme() {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
-      localStorage.setItem("fizlab_theme", isDark ? "dark" : "light");
+      localStorage.setItem("smartik_theme", isDark ? "dark" : "light");
       document.getElementById("themeToggle").innerText = isDark ? "Светлая" : "Тёмная";
     }
 
     function toggleStyle() {
       document.body.classList.toggle("duo");
       const isDuo = document.body.classList.contains("duo");
-      localStorage.setItem("fizlab_style", isDuo ? "duo" : "neon");
+      localStorage.setItem("smartik_style", isDuo ? "duo" : "neon");
       document.getElementById("styleToggle").innerText = isDuo ? "Duo" : "Неон";
     }
 
-    if (localStorage.getItem("fizlab_theme") === "dark") {
+    if (localStorage.getItem("smartik_theme") === "dark") {
       document.body.classList.add("dark");
       document.getElementById("themeToggle").innerText = "Светлая";
     }
-    if (localStorage.getItem("fizlab_style") === "duo") {
+    if (localStorage.getItem("smartik_style") === "duo") {
       document.body.classList.add("duo");
       document.getElementById("styleToggle").innerText = "Duo";
     }
