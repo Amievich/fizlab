@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ФизЛаб — Физика и Космос</title>
-<link rel="icon" type="image/png" href="/fizlab/logo.png?v=5" />
-<link rel="apple-touch-icon" href="/fizlab/logo.png?v=5" />
-  <script src="https://telegram.org" defer></script>
+  <link rel="icon" type="image/png" href="/fizlab/logo.png?v=6" />
+  <link rel="apple-touch-icon" href="/fizlab/logo.png?v=6" />
   <style>
+    /* =========================================
+       1. БАЗОВЫЙ СТИЛЬ (НЕОН) — СВЕТЛАЯ И ТЕМНАЯ
+       ========================================= */
     :root {
       --bg-color: #ffffff;
       --card-bg: #ffffff;
@@ -15,11 +17,15 @@
       --inner-card-bg: #faf9ff;
       --text-main: #18181b;
       --text-muted: #52525b;
-      --neon-purple: #8b5cf6;
-      --neon-blue: #3b82f6;
-      --border-soft: rgba(139, 92, 246, 0.35);
-      --glow-shadow: 0 4px 18px rgba(139, 92, 246, 0.14), 0 0 8px rgba(59, 130, 246, 0.1);
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --border-color: rgba(139, 92, 246, 0.35);
+      --card-shadow: 0 4px 18px rgba(139, 92, 246, 0.14), 0 0 8px rgba(59, 130, 246, 0.1);
       --input-bg: #ffffff;
+      --border-w: 1.5px;
+      --border-b-w: 1.5px;
+      --border-b-color: rgba(139, 92, 246, 0.35);
+      --sub-b-color: rgba(139, 92, 246, 0.35);
     }
 
     body.dark {
@@ -29,9 +35,52 @@
       --inner-card-bg: #1c192b;
       --text-main: #f4f4f5;
       --text-muted: #a1a1aa;
-      --border-soft: rgba(139, 92, 246, 0.55);
-      --glow-shadow: 0 4px 20px rgba(139, 92, 246, 0.25), 0 0 12px rgba(59, 130, 246, 0.2);
+      --accent-purple: #8b5cf6;
+      --accent-blue: #60a5fa;
+      --border-color: rgba(139, 92, 246, 0.55);
+      --card-shadow: 0 4px 20px rgba(139, 92, 246, 0.25), 0 0 12px rgba(59, 130, 246, 0.2);
       --input-bg: #13111f;
+      --border-b-color: rgba(139, 92, 246, 0.55);
+      --sub-b-color: rgba(139, 92, 246, 0.55);
+    }
+
+    /* =========================================
+       2. СТИЛЬ DUOLINGO — СВЕТЛАЯ И ТЕМНАЯ
+       ========================================= */
+    body.duo {
+      --bg-color: #f4f2ff;
+      --card-bg: #ffffff;
+      --sub-card-bg: #ede9fe;
+      --inner-card-bg: #ffffff;
+      --text-main: #2e294e;
+      --text-muted: #6b668c;
+      --accent-purple: #7c3aed;
+      --accent-blue: #3b82f6;
+      --border-color: #e2d9f3;
+      --card-shadow: none;
+      --input-bg: #f8f7ff;
+      --border-w: 2px;
+      --border-b-w: 5px;
+      --border-b-color: #dcd6f7;
+      --sub-b-color: #c4b5fd;
+    }
+
+    body.duo.dark {
+      --bg-color: #161426;
+      --card-bg: #221f38;
+      --sub-card-bg: #2c2847;
+      --inner-card-bg: #1e1b30;
+      --text-main: #f4f3ff;
+      --text-muted: #a5a0c4;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #60a5fa;
+      --border-color: #363154;
+      --card-shadow: none;
+      --input-bg: #161426;
+      --border-w: 2px;
+      --border-b-w: 5px;
+      --border-b-color: #110f1d;
+      --sub-b-color: #171426;
     }
 
     * {
@@ -45,11 +94,10 @@
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
-      padding: 16px;
-      transition: background-color 0.3s, color 0.3s;
+      padding: 16px 16px 45px;
+      transition: background-color 0.25s, color 0.25s;
       max-width: 600px;
       margin: 0 auto;
-      padding-bottom: 40px;
     }
 
     header {
@@ -57,12 +105,12 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 22px;
-      padding: 4px 2px;
+      gap: 8px;
     }
 
     .logo {
-      font-size: 28px;
-      font-weight: 800;
+      font-size: 27px;
+      font-weight: 900;
       background: linear-gradient(135deg, #7c3aed, #2563eb);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -71,20 +119,33 @@
 
     .subtitle {
       font-size: 12px;
+      font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .theme-btn {
-      background: var(--sub-card-bg);
-      border: 1.5px solid var(--border-soft);
+    .header-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      background: var(--card-bg);
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: calc(var(--border-b-w) - 1px) solid var(--border-b-color);
       color: var(--text-main);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 14px;
-      font-size: 13px;
-      font-weight: 600;
+font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: var(--glow-shadow);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.1s;
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(2px);
     }
 
     .main-section { margin-bottom: 16px; }
@@ -92,20 +153,26 @@
     .main-card-btn {
       width: 100%;
       background: var(--card-bg);
-      border: 1.8px solid var(--border-soft);
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: var(--border-b-w) solid var(--border-b-color);
       border-radius: 20px;
       padding: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      box-shadow: var(--glow-shadow);
+      box-shadow: var(--card-shadow);
       text-align: left;
+      transition: transform 0.1s;
+    }
+
+    .main-card-btn:active {
+      transform: translateY(2px);
     }
 
     .main-card-title {
       font-size: 19px;
-      font-weight: 700;
+      font-weight: 800;
       background: linear-gradient(90deg, #7c3aed, #3b82f6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -113,15 +180,16 @@
 
     .main-card-desc {
       font-size: 13px;
+      font-weight: 500;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
     .arrow {
       font-size: 15px;
-      color: var(--neon-purple);
+      color: var(--accent-purple);
       transition: transform 0.25s ease;
-      font-weight: bold;
+      font-weight: 900;
       margin-left: 10px;
     }
 
@@ -130,8 +198,8 @@
     .accordion-content {
       display: none;
       padding-top: 10px;
-      padding-left: 6px;
-      padding-right: 6px;
+      padding-left: 5px;
+      padding-right: 5px;
     }
 
     .accordion-content.active { display: block; }
@@ -139,42 +207,55 @@
     .sub-card-btn {
       width: 100%;
       background: var(--sub-card-bg);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 15px;
+      border: var(--border-w) solid var(--sub-b-color);
+      border-bottom: calc(var(--border-b-w) - 1px) solid var(--sub-b-color);
+      border-radius: 16px;
       padding: 14px 16px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
       color: var(--text-main);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       text-align: left;
+      transition: transform 0.1s;
+    }
+
+    .sub-card-btn:active {
+      transform: translateY(2px);
     }
 
     .class-btn {
       width: 100%;
       background: var(--card-bg);
-      border: 1.2px solid var(--border-soft);
-      border-radius: 12px;
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: calc(var(--border-b-w) - 1px) solid var(--border-b-color);
+      border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
       color: var(--text-main);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      transition: transform 0.1s;
+    }
+
+    .class-btn:active {
+      transform: translateY(2px);
     }
 
     .topic-card {
       background: var(--inner-card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: calc(var(--border-b-w) - 1px) solid var(--border-b-color);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
     }
 
     .topic-header {
@@ -182,16 +263,16 @@
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
-      color: var(--neon-purple);
+      color: var(--accent-purple);
     }
 
     .topic-body {
       display: none;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed var(--border-soft);
+      border-top: 1.5px dashed var(--border-color);
       font-size: 14px;
       line-height: 1.55;
       color: var(--text-main);
@@ -200,9 +281,9 @@
     .topic-body.active { display: block; }
 
     .formula-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
     }
@@ -216,15 +297,15 @@
 
     .formula-math {
       font-size: 18px;
-      font-weight: 700;
-      color: var(--neon-blue);
+      font-weight: 800;
+      color: var(--accent-blue);
     }
 
     .formula-name {
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 2px;
-    }
+}
 
     .calc-toggle-btn {
       background: linear-gradient(135deg, #8b5cf6, #3b82f6);
@@ -233,7 +314,7 @@
       border-radius: 10px;
       padding: 7px 12px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -241,7 +322,7 @@
       display: none;
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
+      border-top: 1.5px solid var(--border-color);
     }
 
     .calc-panel.active { display: block; }
@@ -254,13 +335,13 @@
       gap: 8px;
     }
 
-    .calc-row label { font-size: 13px; flex: 1; }
+    .calc-row label { font-size: 13px; font-weight: 600; flex: 1; }
 
     .calc-row input {
       width: 110px;
       padding: 6px 8px;
-      border-radius: 8px;
-      border: 1.2px solid var(--border-soft);
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
       background: var(--input-bg);
       color: var(--text-main);
       font-size: 14px;
@@ -269,9 +350,9 @@
     .calc-run-btn {
       width: 100%;
       background: var(--sub-card-bg);
-      border: 1.5px solid var(--neon-purple);
-      color: var(--neon-purple);
-      font-weight: 700;
+      border: 1.5px solid var(--accent-purple);
+      color: var(--accent-purple);
+      font-weight: 800;
       padding: 8px;
       border-radius: 10px;
       cursor: pointer;
@@ -281,77 +362,83 @@
     .calc-result {
       margin-top: 8px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: #10b981;
     }
 
-    .task-answer-btn {
-      margin-top: 8px;
-      background: none;
-      border: 1px solid var(--neon-blue);
-      color: var(--neon-blue);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .task-solution {
-      display: none;
-      margin-top: 8px;
-      padding: 8px;
-      background: var(--sub-card-bg);
-      border-radius: 8px;
-      font-size: 13px;
-    }
-
-    .task-solution.active { display: block; }
     .task-check-row {
       display: flex;
       gap: 8px;
       margin-top: 10px;
       align-items: center;
     }
+
     .task-input {
       width: 120px;
       padding: 6px 10px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
       background: var(--input-bg);
       color: var(--text-main);
       font-size: 14px;
     }
+
     .task-check-btn {
       background: linear-gradient(135deg, #8b5cf6, #3b82f6);
       color: #fff;
       border: none;
       padding: 7px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
+
     .task-feedback {
       margin-top: 6px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
+
+    .task-answer-btn {
+      margin-top: 8px;
+      background: none;
+      border: 1.5px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .task-solution {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--sub-card-bg);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .task-solution.active { display: block; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <div class="logo">ФизЛаб</div>
-      <div class="subtitle">Интерактивный справочник: Физика и Космос</div>
+      <div class="subtitle">Справочник: Физика и Космос</div>
     </div>
-    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Тема</button>
+    <div class="header-controls">
+      <button class="ctrl-btn" id="styleToggle" onclick="toggleStyle()">🎨 Неон</button>
+      <button class="ctrl-btn" id="themeToggle" onclick="toggleTheme()">🌙 Тема</button>
+    </div>
   </header>
   <div id="app-root"></div>
+
   <script>
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
-    }
+      
     const APP_DATA = [
       {
         id: "school-physics",
@@ -717,21 +804,30 @@
       }
       document.getElementById(`res-${uid}-${fIdx}`).innerText = targetFormula.calc(vals);
     }
-
-   function toggleTheme() {
+function toggleTheme() {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
       localStorage.setItem("fizlab_theme", isDark ? "dark" : "light");
-      document.getElementById("themeToggle").innerText = isDark ? "☀️ Светлая" : "🌙 Тема";
+      document.getElementById("themeToggle").innerText = isDark ? "☀️ Свет" : "🌙 Тема";
     }
 
-    // Автоматически восстанавливаем выбранную тему при входе
+    function toggleStyle() {
+      document.body.classList.toggle("duo");
+      const isDuo = document.body.classList.contains("duo");
+      localStorage.setItem("fizlab_style", isDuo ? "duo" : "neon");
+      document.getElementById("styleToggle").innerText = isDuo ? "🎮 Duo" : "🎨 Неон";
+    }
+
+    // Восстанавливаем сохраненную тему и стиль при открытии
     if (localStorage.getItem("fizlab_theme") === "dark") {
       document.body.classList.add("dark");
-      document.getElementById("themeToggle").innerText = "☀️ Светлая";
+      document.getElementById("themeToggle").innerText = "☀️ Свет";
+    }
+    if (localStorage.getItem("fizlab_style") === "duo") {
+      document.body.classList.add("duo");
+      document.getElementById("styleToggle").innerText = "🎮 Duo";
     }
 
-    // Регистрация офлайн-кэша (Service Worker) для мгновенной загрузки
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -739,6 +835,7 @@
     }
 
     renderApp();
+
   </script>
 </body>
 </html>
