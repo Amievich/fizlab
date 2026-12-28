@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ФизЛаб — Физика и Космос</title>
+  <link rel="shortcut icon" type="image/png" href="https://github.io" />
+  <link rel="icon" type="image/png" sizes="256x256" href="https://github.io" />
+  <link rel="apple-touch-icon" href="https://github.io" />
+  <style>
+    :root {
+      --bg-color: #f4f2ff;
+      --card-bg: #ffffff;
+      --card-shadow: #dcd6f7;
+      --sub-card-bg: #ede9fe;
+      --sub-card-shadow: #c4b5fd;
+      --inner-card-bg: #ffffff;
+      --text-main: #2e294e;
+      --text-muted: #6b668c;
+      --accent-purple: #7c3aed;
+      --accent-purple-dark: #5b21b6;
+      --accent-blue: #3b82f6;
+      --accent-blue-dark: #1d4ed8;
+      --border-color: #e2d9f3;
+      --input-bg: #f8f7ff;
+    }
+
+    body.dark {
+      --bg-color: #161426;
+      --card-bg: #221f38;
+      --card-shadow: #110f1d;
+      --sub-card-bg: #2c2847;
+      --sub-card-shadow: #171426;
+      --inner-card-bg: #1e1b30;
+      --text-main: #f4f3ff;
+      --text-muted: #a5a0c4;
+      --accent-purple: #8b5cf6;
+      --accent-purple-dark: #6d28d9;
+      --accent-blue: #60a5fa;
+      --accent-blue-dark: #2563eb;
+      --border-color: #363154;
+      --input-bg: #161426;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Nunito", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 18px 16px 45px;
+      transition: background-color 0.25s, color 0.25s;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent-purple);
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Тактильные кнопки в стиле Duolingo */
+    .theme-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-bottom: 4px solid var(--card-shadow);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, border-bottom-width 0.1s;
+    }
+
+    .theme-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .main-section { margin-bottom: 18px; }
+
+    .main-card-btn {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-bottom: 5px solid var(--card-shadow);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s, border-bottom-width 0.1s;
+    }
+
+    .main-card-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .main-card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-purple);
+    }
+
+    .main-card-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .arrow {
+      font-size: 15px;
+      color: var(--accent-purple);
+      transition: transform 0.25s ease;
+      font-weight: 900;
+      margin-left: 12px;
+    }
+
+    .open > .arrow { transform: rotate(180deg); }
+
+    .accordion-content {
+      display: none;
+      padding-top: 12px;
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+
+    .accordion-content.active { display: block; }
+
+    /* Лавандовые тактильные плашки (Уровень 2) */
+    .sub-card-btn {
+      width: 100%;
+      background: var(--sub-card-bg);
+      border: 2px solid var(--sub-card-shadow);
+      border-bottom: 4px solid var(--sub-card-shadow);
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: left;
+      transition: transform 0.1s, border-bottom-width 0.1s;
+    }
+
+    .sub-card-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Плашки классов (Уровень 3) */
+    .class-btn {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-bottom: 4px solid var(--card-shadow);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.1s, border-bottom-width 0.1s;
+    }
+
+    .class-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Темы внутри класса */
+    .topic-card {
+      background: var(--inner-card-bg);
+      border: 2px solid var(--border-color);
+      border-bottom: 4px solid var(--card-shadow);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--accent-purple);
+    }
+
+    .topic-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border-color);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .topic-body.active { display: block; }
+
+    /* Карточка формулы и калькулятора */
+    .formula-box {
+      background: var(--bg-color);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .formula-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .formula-math {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .formula-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .calc-toggle-btn {
+      background: var(--accent-purple);
+      border: none;
+      border-bottom: 3px solid var(--accent-purple-dark);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calc-toggle-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .calc-panel {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    .calc-panel.active { display: block; }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .calc-row label { font-size: 13px; font-weight: 700; flex: 1; }
+
+    .calc-row input {
+      width: 115px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .calc-run-btn {
+      width: 100%;
+      background: var(--accent-blue);
+      border: none;
+      border-bottom: 4px solid var(--accent-blue-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .calc-run-btn:active {
+    transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .calc-result {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #10b981;
+    }
+
+    /* Задачи */
+    .task-check-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .task-input {
+      width: 125px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .task-check-btn {
+      background: var(--accent-purple);
+      border: none;
+      border-bottom: 3px solid var(--accent-purple-dark);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .task-feedback {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .task-answer-btn {
+      margin-top: 10px;
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-bottom: 3px solid var(--card-shadow);
+      color: var(--accent-blue);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .task-solution {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--sub-card-bg);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .task-solution.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="logo">ФизЛаб</div>
+      <div class="subtitle">Интерактивный справочник: Физика и Космос</div>
+    </div>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Тема</button>
+  </header>
+  <div id="app-root"></div>
+
+  <script>
+  const APP_DATA = [
+      {
+        id: "school-physics",
+        title: "Школьная физика",
+        desc: "Формулы с калькулятором, теория и задачи (7–9 классы)",
+        categories: [
+          {
+            id: "formulas",
+            title: "📐 Формулы и калькулятор",
+            classes: [
+              {
+                grade: "7 класс (Механика и давление)",
+                topics: [
+                  {
+                    name: "10 главных формул 7 класса",
+                    formulas: [
+                      { id: "v7", math: "v = S / t", desc: "Скорость равномерного движения", inputs: [{ key: "s", label: "Путь S (м)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `v = ${(v.s / v.t).toFixed(2)} м/с` },
+                      { id: "m7", math: "m = ρ · V", desc: "Масса тела через плотность", inputs: [{ key: "r", label: "Плотность ρ (кг/м³)" }, { key: "v", label: "Объем V (м³)" }], calc: (v) => `m = ${(v.r * v.v).toFixed(3)} кг` },
+                      { id: "rho7", math: "ρ = m / V", desc: "Плотность вещества", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "v", label: "Объем V (м³)" }], calc: (v) => v.v === 0 ? "V ≠ 0" : `ρ = ${(v.m / v.v).toFixed(2)} кг/м³` },
+                      { id: "ft7", math: "Fтяж = m · g", desc: "Сила тяжести (g ≈ 9.8 м/с²)", inputs: [{ key: "m", label: "Масса m (кг)" }], calc: (v) => `Fтяж = ${(v.m * 9.8).toFixed(2)} Н` },
+                      { id: "fu7", math: "Fупр = k · Δx", desc: "Сила упругости (Закон Гука)", inputs: [{ key: "k", label: "Жесткость k (Н/м)" }, { key: "x", label: "Удлинение Δx (м)" }], calc: (v) => `Fупр = ${(v.k * v.x).toFixed(2)} Н` },
+                      { id: "p7", math: "p = F / S", desc: "Давление твердого тела", inputs: [{ key: "f", label: "Сила F (Н)" }, { key: "s", label: "Площадь S (м²)" }], calc: (v) => v.s === 0 ? "S ≠ 0" : `p = ${(v.f / v.s).toFixed(2)} Па` },
+                      { id: "ph7", math: "p = ρ · g · h", desc: "Гидростатическое давление жидкости", inputs: [{ key: "r", label: "Плотность ρ (кг/м³)" }, { key: "h", label: "Глубина h (м)" }], calc: (v) => `p = ${(v.r * 9.8 * v.h).toFixed(1)} Па` },
+                      { id: "fa7", math: "Fа = ρж · g · Vт", desc: "Выталкивающая сила Архимеда", inputs: [{ key: "r", label: "Плотность жидк. ρ (кг/м³)" }, { key: "v", label: "Объем тела V (м³)" }], calc: (v) => `Fа = ${(v.r * 9.8 * v.v).toFixed(2)} Н` },
+                      { id: "a7", math: "A = F · S", desc: "Механическая работа", inputs: [{ key: "f", label: "Сила F (Н)" }, { key: "s", label: "Путь S (м)" }], calc: (v) => `A = ${(v.f * v.s).toFixed(2)} Дж` },
+                      { id: "n7", math: "N = A / t", desc: "Мощность механизма", inputs: [{ key: "a", label: "Работа A (Дж)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `N = ${(v.a / v.t).toFixed(2)} Вт` }
+                    ]
+                  }
+                ]
+              },
+              {
+                grade: "8 класс (Теплота и электричество)",
+                topics: [
+                  {
+                    name: "10 главных формул 8 класса",
+                    formulas: [
+                      { id: "q1_8", math: "Q = c · m · Δt", desc: "Теплота при нагревании/охлаждении", inputs: [{ key: "c", label: "Теплоемкость c" }, { key: "m", label: "Масса m (кг)" }, { key: "dt", label: "Разность темп. Δt (°C)" }], calc: (v) => `Q = ${(v.c * v.m * v.dt).toFixed(1)} Дж` },
+                      { id: "q2_8", math: "Q = q · m", desc: "Теплота сгорания топлива", inputs: [{ key: "q", label: "Уд. теплота сгорания q" }, { key: "m", label: "Масса топлива m (кг)" }], calc: (v) => `Q = ${(v.q * v.m).toFixed(1)} Дж` },
+                      { id: "q3_8", math: "Q = λ · m", desc: "Теплота плавления / кристаллизации", inputs: [{ key: "l", label: "Уд. теплота плавления λ" }, { key: "m", label: "Масса m (кг)" }], calc: (v) => `Q = ${(v.l * v.m).toFixed(1)} Дж` },
+                      { id: "q4_8", math: "Q = L · m", desc: "Теплота парообразования", inputs: [{ key: "l", label: "Уд. теплота парообр. L" }, { key: "m", label: "Масса m (кг)" }], calc: (v) => `Q = ${(v.l * v.m).toFixed(1)} Дж` },
+                      { id: "i8", math: "I = q / t", desc: "Сила электрического тока", inputs: [{ key: "q", label: "Заряд q (Кл)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `I = ${(v.q / v.t).toFixed(3)} А` },
+                      { id: "u8", math: "U = A / q", desc: "Электрическое напряжение", inputs: [{ key: "a", label: "Работа тока A (Дж)" }, { key: "q", label: "Заряд q (Кл)" }], calc: (v) => v.q === 0 ? "q ≠ 0" : `U = ${(v.a / v.q).toFixed(2)} В` },
+                      { id: "ohm8", math: "I = U / R", desc: "Закон Ома для участка цепи", inputs: [{ key: "u", label: "Напряжение U (В)" }, { key: "r", label: "Сопротивление R (Ом)" }], calc: (v) => v.r === 0 ? "R ≠ 0" : `I = ${(v.u / v.r).toFixed(3)} А` },
+                      { id: "r8", math: "R = ρ · l / S", desc: "Сопротивление проводника", inputs: [{ key: "rho", label: "Уд. сопрот. ρ (Ом·мм²/м)" }, { key: "l", label: "Длина l (м)" }, { key: "s", label: "Сечение S (мм²)" }], calc: (v) => v.s === 0 ? "S ≠ 0" : `R = ${(v.rho * v.l / v.s).toFixed(3)} Ом` },
+                      { id: "p8", math: "P = U · I", desc: "Мощность электрического тока", inputs: [{ key: "u", label: "Напряжение U (В)" }, { key: "i", label: "Сила тока I (А)" }], calc: (v) => `P = ${(v.u * v.i).toFixed(2)} Вт` },
+                      { id: "jl8", math: "Q = I² · R · t", desc: "Закон Джоуля — Ленца", inputs: [{ key: "i", label: "Ток I (А)" }, { key: "r", label: "Сопрот. R (Ом)" }, { key: "t", label: "Время t (с)" }], calc: (v) => `Q = ${(v.i * v.i * v.r * v.t).toFixed(2)} Дж` }
+                    ]
+                  }
+                ]
+              },
+              {
+                grade: "9 класс (Законы движения и волны)",
+                topics: [
+                  {
+                    name: "8 главных формул 9 класса",
+                    formulas: [
+                      { id: "a9", math: "a = (v - v₀) / t", desc: "Ускорение при равноускоренном движении", inputs: [{ key: "v", label: "Конечная скор. v (м/с)" }, { key: "v0", label: "Начальная скор. v₀ (м/с)" }, { key: "t", label: "Время t (с)" }], calc: (v) => v.t === 0 ? "t ≠ 0" : `a = ${((v.v - v.v0) / v.t).toFixed(2)} м/с²` },
+                      { id: "s9", math: "S = v₀·t + (a·t²)/2", desc: "Путь при равноускоренном движении", inputs: [{ key: "v0", label: "Нач. скорость v₀ (м/с)" }, { key: "a", label: "Ускорение a (м/с²)" }, { key: "t", label: "Время t (с)" }], calc: (v) => `S = ${(v.v0 * v.t + (v.a * v.t * v.t) / 2).toFixed(2)} м` },
+                      { id: "f9", math: "F = m · a", desc: "Второй закон Ньютона", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "a", label: "Ускорение a (м/с²)" }], calc: (v) => `F = ${(v.m * v.a).toFixed(2)} Н` },
+                      { id: "p9", math: "p = m · v", desc: "Импульс тела", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "v", label: "Скорость v (м/с)" }], calc: (v) => `p = ${(v.m * v.v).toFixed(2)} кг·м/с` },
+                      { id: "ek9", math: "Eк = (m · v²) / 2", desc: "Кинетическая энергия", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "v", label: "Скорость v (м/с)" }], calc: (v) => `Eк = ${((v.m * v.v * v.v) / 2).toFixed(2)} Дж` },
+                      { id: "ep9", math: "Eп = m · g · h", desc: "Потенциальная энергия", inputs: [{ key: "m", label: "Масса m (кг)" }, { key: "h", label: "Высота h (м)" }], calc: (v) => `Eп = ${(v.m * 9.8 * v.h).toFixed(2)} Дж` },
+                      { id: "fa9", math: "Fамп = B · I · l", desc: "Сила Ампера (магнитное поле)", inputs: [{ key: "b", label: "Магн. индукция B (Тл)" }, { key: "i", label: "Ток I (А)" }, { key: "l", label: "Длина проводника l (м)" }], calc: (v) => `Fамп = ${(v.b * v.i * v.l).toFixed(3)} Н` },
+                      { id: "lam9", math: "λ = v / ν", desc: "Длина волны через скорость и частоту", inputs: [{ key: "v", label: "Скорость волны v (м/с)" }, { key: "nu", label: "Частота ν (Гц)" }], calc: (v) => v.nu === 0 ? "ν ≠ 0" : `λ = ${(v.v / v.nu).toFixed(3)} м` }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "theory",
+            title: "📖 Теория и конспекты",
+            classes: [
+              {
+                grade: "7 класс",
+                topics: [
+                  {
+                    name: "Механическое движение и виды энергии",
+                    text: "<b>Механическое движение</b> — это изменение положения тела в пространстве относительно других тел с течением времени. Бывает равномерным (скорость постоянна) и неравномерным.<br><br><b>Механическая энергия</b> делится на два вида:<br>1) <b>Кинетическая энергия (Eк)</b> — энергия движения. Чем быстрее летит тело и чем больше его масса, тем выше Eк.<br>2) <b>Потенциальная энергия (Eп)</b> — энергия взаимодействия (например, тела, поднятого над Землей, или сжатой пружины)."
+                  },
+                  {
+                    name: "Силы в природе и давление",
+                    text: "<b>Сила тяжести</b> притягивает все тела к Земле. <b>Сила трения</b> возникает при соприкосновении поверхностей и всегда направлена против движения. <b>Сила Архимеда</b> выталкивает погруженное в жидкость или газ тело вверх и равна весу вытесненной жидкости."
+                  }
+                ]
+              },
+              {
+                grade: "8 класс",
+                topics: [
+                  {
+                    name: "Виды теплопередачи (чем они отличаются)",
+                    text: "Изменить внутреннюю энергию тела без совершения работы можно тремя способами теплопередачи:<br><br>1) <b>Теплопроводность</b> — перенос энергии от более нагретых частиц тела к менее нагретым (например, нагревается металлическая ложка в горячем чае). Вещество при этом не переносится.<br>2) <b>Конвекция</b> — перенос энергии самими струями жидкости или газа (теплый воздух поднимается вверх от батареи, холодный опускается вниз). В твердых телах и вакууме невозможна!<br>3) <b>Излучение</b> — перенос энергии электромагнитными волнами. Единственный способ, который работает даже в полном вакууме (так Солнце греет Землю)."
+                  },
+                  {
+                    name: "Электрический ток и соединения проводников",
+                    text: "<b>Последовательное соединение:</b> сила тока во всех приборах одинакова (I = I₁ = I₂), а общее напряжение складывается (U = U₁ + U₂). Если перегорит одна лампочка, погаснет вся цепь.<br><br><b>Параллельное соединение:</b> напряжение на всех ветвях одинаково (U = U₁ = U₂), а общая сила тока равна сумме токов в ветвях. Именно так подключены все розетки в квартире."
+                  }
+                ]
+              },
+              {
+                grade: "9 класс",
+                topics: [
+                  {
+                    name: "Законы Ньютона и импульс",
+                    text: "<b>Первый закон Ньютона (инерция):</b> существуют системы отсчета, в которых тело сохраняет состояние покоя или равномерного прямолинейного движения, если на него не действуют другие силы.<br><br><b>Второй закон Ньютона:</b> ускорение тела прямо пропорционально равнодействующей всех сил и обратно пропорционально массе (a = F / m).<br><br><b>Третий закон Ньютона:</b> тела действуют друг на друга с силами, равными по модулю и противоположными по направлению."
+                  },
+                  {
+                    name: "Электромагнитная индукция и волны",
+                    text: "<b>Явление электромагнитной индукции (открыто Фарадеем):</b> при всяком изменении магнитного потока, пронизывающего замкнутый контур, в нем возникает индукционный электрический ток. На этом принципе работают все генераторы на электростанциях."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "tasks",
+            title: "🎯 Задачи с проверкой ответа",
+            classes: [
+              {
+                grade: "7 класс",
+                topics: [
+                  {
+                    name: "Задача №1. Плотность и масса",
+                    question: "Определите массу алюминиевого бруска объемом 0,02 м³, если плотность алюминия 2700 кг/м³. (В ответ впишите только число в кг)",
+                    answer: 54,
+                    solution: "<b>Решение:</b> m = ρ · V = 2700 · 0,02 = <b>54 кг</b>."
+                  }
+                ]
+              },
+              {
+                grade: "8 класс",
+                topics: [
+                  {
+                    name: "Задача №2. Закон Ома",
+                    question: "Напряжение на участке цепи 12 В, сопротивление резистора 4 Ом. Чему равна сила тока? (В ответ впишите только число в Амперах)",
+                    answer: 3,
+                    solution: "<b>Решение:</b> I = U / R = 12 / 4 = <b>3 А</b>."
+                  }
+                ]
+              },
+              {
+                grade: "9 класс",
+                topics: [
+                  {
+                    name: "Задача №3. Кинетическая энергия",
+                    question: "Тело массой 4 кг движется со скоростью 5 м/с. Чему равна его кинетическая энергия? (В ответ впишите только число в Дж)",
+                    answer: 50,
+                    solution: "<b>Решение:</b> Eк = (m · v²) / 2 = (4 · 25) / 2 = <b>50 Дж</b>."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "space-physics",
+        title: "Космическая физика",
+        desc: "Устройство ракет, двигатели, формулы и история",
+        categories: [
+          {
+            id: "space-structure",
+            title: "🛠 Общее устройство ракеты",
+            classes: [
+              {
+                grade: "Конструкция ракетоносителей",
+                topics: [
+                  {
+                    name: "Зачем нужны ступени и схемы их соединения",
+                    text: "<b>Многоступенчатая ракета</b> нужна для того, чтобы не тащить в космос пустые тяжелые топливные баки. Когда топливо первой ступени выгорает, она отстреливается, и следующая ступень разгоняет уже гораздо более легкую ракету.<br><br><b>Две главные схемы соединения ступеней:</b><br>1) <b>Поперечная (тандемная):</b> ступени ставят строго друг на друга (как в ракете «Ангара-1.2» или «Сатурн-5»).<br>2) <b>Продольная (пакетная):</b> боковые ускорители («морковки») крепятся по бокам вокруг центрального блока (как у легендарной ракеты «Союз» или тяжелой «Ангары-А5»). Все двигатели первой ступени запускаются одновременно на Земле."
+                  },
+                  {
+                    name: "Типы ракетных двигателей (ЖРД и РДТТ)",
+                    text: "Ракетный двигатель не берет кислород из воздуха — он везет и <b>горючее</b>, и <b>окислитель</b> с собой, поэтому работает в вакууме.<br><br>1) <b>ЖРД (Жидкостный ракетный двигатель):</b> использует жидкое топливо (например, керосин + жидкий кислород, или жидкий водород). Плюсы: огромная эффективность и возможность регулировать тягу, выключать и снова запускать двигатель в полете.<br>2) <b>РДТТ (Твердотопливный двигатель):</b> внутри корпуса сразу залита твердая топливная шашка. Плюсы: простота, надежность и мгновенный старт. Минус: если его зажечь, остановить горение до полного выгорания топлива уже нельзя."
+                  },
+                  {
+                    name: "Головной обтекатель и полезная нагрузка",
+                    text: "На самом верху ракеты под <b>головным обтекателем</b> (сбросным защитным конусом) прячется <b>полезная нагрузка</b> — спутник, космический корабль или межпланетная станция. Как только ракета проходит плотные слои атмосферы (на высоте около 100–120 км), створки обтекателя раскрываются и сбрасываются, чтобы не мешать выведению аппарата на орбиту."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "space-formulas",
+            title: "🚀 Формулы ракетостроения",
+            classes: [
+              {
+                grade: "Орбитальная механика",
+                topics: [
+                  {
+                    name: "Космические скорости и формула Циолковского",
+                    formulas: [
+                      {
+                        id: "tsiolkovsky",
+                        math: "V = I · ln(M₀ / M₁)",
+                        desc: "Формула Циолковского (идеальная скорость ракеты)",
+                        inputs: [{ key: "isp", label: "Скорость газов I (м/с)" }, { key: "m0", label: "Стартовая масса M₀ (кг)" }, { key: "m1", label: "Конечная масса M₁ (кг)" }],
+                        calc: (v) => (v.m1 <= 0 || v.m0 < v.m1) ? "M₀ должно быть > M₁" : `V = ${(v.isp * Math.log(v.m0 / v.m1)).toFixed(1)} м/с`
+                      },
+                      {
+                        id: "v1_space",
+                        math: "v₁ = √(G · M / R)",
+                        desc: "Первая космическая скорость для планеты",
+                        inputs: [{ key: "m", label: "Масса планеты M (в 10²⁴ кг, Земля=5.97)" }, { key: "r", label: "Радиус орбиты R (км, Земля=6371)" }],
+                        calc: (v) => v.r <= 0 ? "R > 0" : `v₁ = ${(Math.sqrt((6.674e-11 * v.m * 1e24) / (v.r * 1000)) / 1000).toFixed(2)} км/с`
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "space-history",
+            title: "🛰 История космонавтики и миссии",
+            classes: [
+              {
+                grade: "Ракетоносители и планетарная защита",
+                topics: [
+                  {
+                    name: "«Космос-3М» и «Ангара»",
+                    text: "<b>«Космос-3М»</b> — один из самых надежных легких ракетоносителей в истории (более 440 пусков), серийно выпускавшийся в Омске на ПО «Полёт».<br><br><b>«Ангара»</b> — современное российское семейство экологически чистых ракет (работают на керосине и жидком кислороде), собираемых из универсальных ракетных модулей (УРМ)."
+                  },
+                  {
+                    name: "Миссия DART",
+                    text: "<b>DART</b> — первый эксперимент человечества по отклонению опасного астероида кинетическим ударом. В сентябре 2022 года аппарат врезался в астероид Диморф, передав ему свой импульс и изменив орбиту."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+    function renderApp() {
+      const root = document.getElementById("app-root");
+      root.innerHTML = APP_DATA.map((section, sIdx) => `
+        <div class="main-section">
+          <button class="main-card-btn" onclick="toggleBlock('sec-${sIdx}', this)">
+            <div>
+              <div class="main-card-title">${section.title}</div>
+              <div class="main-card-desc">${section.desc}</div>
+            </div>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content" id="sec-${sIdx}">
+            ${section.categories.map((cat, cIdx) => `
+              <button class="sub-card-btn" onclick="toggleBlock('cat-${sIdx}-${cIdx}', this)">
+                <span>${cat.title}</span>
+                <span class="arrow">▼</span>
+              </button>
+              <div class="accordion-content" id="cat-${sIdx}-${cIdx}">
+                ${cat.classes.map((cls, clIdx) => `
+                  <button class="class-btn" onclick="toggleBlock('cls-${sIdx}-${cIdx}-${clIdx}', this)">
+                    <span>${cls.grade}</span>
+                    <span class="arrow">▼</span>
+                  </button>
+                  <div class="accordion-content" id="cls-${sIdx}-${cIdx}-${clIdx}">
+                    ${cls.topics.map((topic, tIdx) => renderTopic(topic, `${sIdx}-${cIdx}-${clIdx}-${tIdx}`)).join("")}
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTopic(topic, uid) {
+      let innerHtml = "";
+      if (topic.formulas) {
+        innerHtml = topic.formulas.map((f, fIdx) => `
+          <div class="formula-box">
+            <div class="formula-top">
+              <div>
+                <div class="formula-math">${f.math}</div>
+                <div class="formula-name">${f.desc}</div>
+              </div>
+              <button class="calc-toggle-btn" onclick="toggleSimple('calc-${uid}-${fIdx}')">Калькулятор</button>
+            </div>
+            <div class="calc-panel" id="calc-${uid}-${fIdx}">
+              ${f.inputs.map(inp => `
+                <div class="calc-row">
+                  <label>${inp.label}</label>
+                  <input type="number" step="any" id="inp-${uid}-${fIdx}-${inp.key}" placeholder="0" />
+                </div>
+              `).join("")}
+              <button class="calc-run-btn" onclick="runCalc('${uid}', ${fIdx}, '${f.id}')">Рассчитать</button>
+              <div class="calc-result" id="res-${uid}-${fIdx}"></div>
+            </div>
+          </div>
+        `).join("");
+      }
+      if (topic.text) innerHtml += `<p>${topic.text}</p>`;
+      if (topic.question) {
+        innerHtml += `
+          <p>${topic.question}</p>
+          <div class="task-check-row">
+            <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
+            <button class="task-check-btn" onclick="checkTask('${uid}', ${topic.answer})">Проверить</button>
+          </div>
+          <div class="task-feedback" id="fb-${uid}"></div>
+          <button class="task-answer-btn" onclick="toggleSimple('sol-${uid}')">Показать решение</button>
+          <div class="task-solution" id="sol-${uid}">${topic.solution}</div>
+        `;
+      }
+      return `
+        <div class="topic-card">
+          <div class="topic-header" onclick="toggleBlock('top-${uid}', this)">
+            <span>${topic.name}</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="topic-body" id="top-${uid}">${innerHtml}</div>
+        </div>
+      `;
+    }
+
+    function checkTask(uid, rightAnswer) {
+      const userVal = parseFloat(document.getElementById(`ans-${uid}`).value);
+      const fb = document.getElementById(`fb-${uid}`);
+      if (isNaN(userVal)) {
+        fb.style.color = "#f59e0b";
+        fb.innerText = "⚠️ Введите число!";
+        return;
+      }
+      if (Math.abs(userVal - rightAnswer) < 0.01) {
+        fb.style.color = "#10b981";
+        fb.innerText = "✅ Верно! Отличная работа!";
+      } else {
+        fb.style.color = "#ef4444";
+        fb.innerText = "❌ Неверно, попробуй пересчитать!";
+      }
+    }
+
+    function toggleBlock(id, btnEl) {
+      document.getElementById(id).classList.toggle("active");
+      btnEl.classList.toggle("open");
+    }
+
+    function toggleSimple(id) {
+      document.getElementById(id).classList.toggle("active");
+    }
+
+    function runCalc(uid, fIdx, formulaId) {
+      let targetFormula = null;
+      APP_DATA.forEach(s => s.categories.forEach(c => c.classes.forEach(cl => cl.topics.forEach(t => {
+        if (t.formulas) {
+          const found = t.formulas.find(f => f.id === formulaId);
+          if (found) targetFormula = found;
+        }
+      }))));
+      if (!targetFormula) return;
+      const vals = {};
+      for (const inp of targetFormula.inputs) {
+        const raw = document.getElementById(`inp-${uid}-${fIdx}-${inp.key}`).value;
+        if (raw === "") {
+          document.getElementById(`res-${uid}-${fIdx}`).innerText = "Введите все значения!";
+          return;
+        }
+        vals[inp.key] = parseFloat(raw);
+      }
+      document.getElementById(`res-${uid}-${fIdx}`).innerText = targetFormula.calc(vals);
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("themeToggle").innerText = isDark ? "☀️ Светлая" : "🌙 Тема";
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
