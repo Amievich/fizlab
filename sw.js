@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smartik-v42';
+const CACHE_NAME = 'smartik-v67';
 const ASSETS = [
   './',
   './index.html'
