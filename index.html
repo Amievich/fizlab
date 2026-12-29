@@ -534,7 +534,7 @@
 
     .nav-item.active { color: var(--accent-purple); }
     .ai-modal {
-      display: none;
+      display: flex;
       position: fixed;
       inset: 0;
       background: var(--bg-color);
@@ -542,8 +542,18 @@
       flex-direction: column;
       max-width: 600px;
       margin: 0 auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
+      pointer-events: none;
     }
-    .ai-modal.active { display: flex; }
+    .ai-modal.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
     .ai-header {
       display: flex;
       justify-content: space-between;
@@ -1100,7 +1110,7 @@
                 grade: "Орбитальная механика",
                 topics: [
                   {
-                    name: "Формула Циолковского и космическая скорость",
+                    name: "Главные формулы в ракетостроении",
                     formulas: [
                       {
                         id: "tsiolkovsky",
