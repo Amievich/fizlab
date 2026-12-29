@@ -606,14 +606,29 @@
       font-size: 14px;
       cursor: pointer;
     }
+    .ai-hero-btn {
+      background: linear-gradient(135deg, #7c3aed, #3b82f6);
+      border: none;
+      border-bottom: var(--border-b-w) solid #4c1d95;
+      border-radius: 14px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.1s;
+    }
+    .ai-hero-btn:active { transform: translateY(2px); }
   </style>
 </head>
 <body>
   <header>
     <div>
-    <button onclick="toggleAiChat()" style="background: #1e1638; border: 2px solid #5b21b6; border-bottom: 4px solid #3b0764; border-radius: 14px; padding: 5px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
-  <span style="font-size: 22px; font-weight: 900; background: linear-gradient(135deg, #c4b5fd, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px;">Смартик</span>
-  <span style="font-size: 11px; font-weight: 800; color: #f5f3ff; background: #5b21b6; padding: 2px 6px; border-radius: 6px; letter-spacing: 0.5px;">AI</span>
+   <button class="ai-hero-btn" onclick="toggleAiChat()">
+  <span style="font-size: 21px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">Смартик</span>
+  <span style="font-size: 11px; font-weight: 800; color: #7c3aed; background: #ffffff; padding: 2px 6px; border-radius: 6px; letter-spacing: 0.5px;">AI</span>
 </button>
       <div class="subtitle">Физика, Математика и Космос</div>
     </div>
@@ -1475,7 +1490,7 @@
       document.body.classList.toggle("duo");
       const isDuo = document.body.classList.contains("duo");
       localStorage.setItem("smartik_style", isDuo ? "duo" : "neon");
-      document.getElementById("styleToggle").innerText = isDuo ? "Duo" : "Неон";
+      document.getElementById("styleToggle").innerText = isDuo ? "Плитка" : "Неон";
     }
 
     if (localStorage.getItem("smartik_theme") === "dark") {
@@ -1484,7 +1499,7 @@
     }
     if (localStorage.getItem("smartik_style") === "duo") {
       document.body.classList.add("duo");
-      document.getElementById("styleToggle").innerText = "Duo";
+      document.getElementById("styleToggle").innerText = "Плитка";
     }
 
     if ("serviceWorker" in navigator) {
