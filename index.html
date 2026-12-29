@@ -533,12 +533,85 @@
     }
 
     .nav-item.active { color: var(--accent-purple); }
+    .ai-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-color);
+      z-index: 200;
+      flex-direction: column;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .ai-modal.active { display: flex; }
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--border-color);
+      background: var(--card-bg);
+    }
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--sub-card-bg);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #7c3aed, #3b82f6);
+      color: #ffffff;
+    }
+    .ai-input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 2px solid var(--border-color);
+      background: var(--card-bg);
+    }
+    .ai-input-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+    .ai-send-btn {
+      background: linear-gradient(135deg, #7c3aed, #3b82f6);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <div class="logo">Смартик</div>
+      <div class="logo" style="cursor:pointer;" onclick="toggleAiChat()">Смартик ✦</div>
       <div class="subtitle">Физика, Математика и Космос</div>
     </div>
     <div class="header-controls">
@@ -546,7 +619,22 @@
       <button class="ctrl-btn" id="themeToggle" onclick="toggleTheme()">Тёмная</button>
     </div>
   </header>
-
+<div class="ai-modal" id="aiModal">
+  <div class="ai-header">
+    <div>
+      <div class="logo" style="font-size:20px;">Смартик ИИ</div>
+      <div class="subtitle">Физика • Математика • Информатика • Космос</div>
+    </div>
+    <button class="ctrl-btn" onclick="toggleAiChat()">Закрыть</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg bot">Привет! Задай короткий вопрос по физике, математике, информатике или космонавтике.</div>
+  </div>
+  <div class="ai-input-bar">
+    <input type="text" id="aiInput" placeholder="Напиши вопрос..." onkeydown="if(event.key==='Enter') sendAiMsg()" />
+    <button class="ai-send-btn" onclick="sendAiMsg()">Отправить</button>
+  </div>
+</div>
   <div id="tab-ref" class="tab-view active">
     <div id="app-root"></div>
   </div>
@@ -1401,7 +1489,41 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+const WORKER_URL = "smartik-ai.romanvoinov55.workers.dev";
 
+    function toggleAiChat() {
+      const modal = document.getElementById("aiModal");
+      modal.classList.toggle("active");
+      if (modal.classList.contains("active")) {
+        document.getElementById("aiInput").focus();
+      }
+    }
+
+    async function sendAiMsg() {
+      const inp = document.getElementById("aiInput");
+      const box = document.getElementById("aiMessages");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      box.innerHTML += `<div class="msg user">${text.replace(/</g, "&lt;")}</div>`;
+      inp.value = "";
+      const loadId = "load-" + Date.now();
+      box.innerHTML += `<div class="msg bot" id="${loadId}">Думаю...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        document.getElementById(loadId).innerText = data.reply;
+      } catch (err) {
+        document.getElementById(loadId).innerText = "Ошибка сети. Проверь интернет или ссылку Worker.";
+      }
+      box.scrollTop = box.scrollHeight;
+    }
     renderApp();
     renderTasks();
   </script>
