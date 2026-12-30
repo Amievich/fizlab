@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Смартик — Физика, Математика и Космос</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="icon" type="image/png" href="/smartik/logo.png?v=8" />
   <link rel="apple-touch-icon" href="/smartik/logo.png?v=8" />
   <style>
@@ -1686,8 +1687,64 @@
         </div>
       `;
     }
- let solvedTasks = JSON.parse(localStorage.getItem("smartik_solved") || "[]");
-    let peekedTasks = JSON.parse(localStorage.getItem("smartik_peeked") || "[]");
+let solvedTasks = [];
+    let peekedTasks = [];
+
+    function readCookieData() {
+      const match = document.cookie.match(/(?:^|;\s*)smartik_backup=([^;]*)/);
+      if (!match) return null;
+      try { return JSON.parse(decodeURIComponent(match[1])); } catch (e) { return null; }
+    }
+
+    function saveProgress() {
+      const payload = JSON.stringify({ s: solvedTasks, p: peekedTasks });
+      try { localStorage.setItem("smartik_backup", payload); } catch (e) {}
+      try {
+        document.cookie = "smartik_backup=" + encodeURIComponent(payload) + "; max-age=31536000; path=/; SameSite=Lax";
+      } catch (e) {}
+      try {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
+          window.Telegram.WebApp.CloudStorage.setItem("smartik_backup", payload);
+        }
+      } catch (e) {}
+    }
+
+    function initProgress() {
+      let localData = null;
+      try { localData = JSON.parse(localStorage.getItem("smartik_backup") || "null"); } catch (e) {}
+      if (!localData) localData = readCookieData();
+
+      if (localData) {
+        solvedTasks = Array.isArray(localData.s) ? localData.s : [];
+        peekedTasks = Array.isArray(localData.p) ? localData.p : [];
+      } else {
+        try {
+          solvedTasks = JSON.parse(localStorage.getItem("smartik_solved") || "[]");
+          peekedTasks = JSON.parse(localStorage.getItem("smartik_peeked") || "[]");
+        } catch (e) {}
+      }
+
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        if (window.Telegram.WebApp.CloudStorage) {
+          window.Telegram.WebApp.CloudStorage.getItem("smartik_backup", (err, val) => {
+            if (!err && val) {
+              try {
+                const cloud = JSON.parse(val);
+                if (Array.isArray(cloud.s)) solvedTasks = Array.from(new Set([...solvedTasks, ...cloud.s]));
+                if (Array.isArray(cloud.p)) peekedTasks = Array.from(new Set([...peekedTasks, ...cloud.p]));
+                saveProgress();
+                renderTasks();
+                renderStats();
+              } catch (e) {}
+            } else if (solvedTasks.length > 0 || peekedTasks.length > 0) {
+              saveProgress();
+            }
+          });
+        }
+      }
+    }
+    initProgress();
 
 function switchTaskSub(sub) {
       document.getElementById("tasks-subnav").classList.toggle("stats-mode", sub === "stats");
@@ -1771,7 +1828,7 @@ function switchTaskSub(sub) {
         fb.innerText = "Верно! Результат сохранён в прогресс!";
         if (!solvedTasks.includes(taskId)) {
           solvedTasks.push(taskId);
-          localStorage.setItem("smartik_solved", JSON.stringify(solvedTasks));
+          saveProgress();
           renderStats();
         }
       } else {
@@ -1844,13 +1901,16 @@ function switchTaskSub(sub) {
     }
 
     function resetProgress() {
-      if (confirm("Точно сбросить все решённые задачи?")) {
-        solvedTasks = [];
-        localStorage.removeItem("smartik_solved");
-        renderTasks();
-        renderStats();
-      }
-    }
+     if (confirm("Точно сбросить все решённые задачи?")) {
+     solvedTasks = [];
+     peekedTasks = [];
+     localStorage.removeItem("smartik_solved");
+     localStorage.removeItem("smartik_peeked");
+     localStorage.removeItem("smartik_backup");
+     saveProgress();
+     renderTasks();
+     renderStats();
+   }
 
     function toggleBlock(id, btnEl) {
       document.getElementById(id).classList.toggle("active");
