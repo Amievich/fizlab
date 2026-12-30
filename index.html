@@ -1687,6 +1687,7 @@
       `;
     }
  let solvedTasks = JSON.parse(localStorage.getItem("smartik_solved") || "[]");
+    let peekedTasks = JSON.parse(localStorage.getItem("smartik_peeked") || "[]");
 
 function switchTaskSub(sub) {
       document.getElementById("tasks-subnav").classList.toggle("stats-mode", sub === "stats");
