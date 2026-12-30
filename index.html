@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Смартик — Физика, Математика и Космос</title>
-  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <link rel="icon" type="image/png" href="/smartik/logo.png?v=8" />
   <link rel="apple-touch-icon" href="/smartik/logo.png?v=8" />
   <style>
@@ -2055,6 +2054,15 @@ function switchTaskSub(sub) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+    window.addEventListener("load", () => {
+      if (navigator.userAgent.includes("Telegram") || window.location.hash.includes("tgWebAppData")) {
+        const s = document.createElement("script");
+        s.src = "https://telegram.org" + "/js/telegram-web-app.js";
+        s.async = true;
+        s.onload = initProgress;
+        document.head.appendChild(s);
+      }
+    });
 const WORKER_URL = "https://" + "smartik-ai.romanvoinov55.workers.dev";
 
     function toggleAiChat() {
