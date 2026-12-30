@@ -1529,55 +1529,77 @@
         ]
       }
     ];
-    const TASKS_DATA = [
+   const TASKS_DATA = [
       {
-        subject: "Физика (7–9 классы)",
+        id: "phys",
+        subject: "Физика (15 задач • 7–9 классы)",
         items: [
-          {
-            name: "Задача 1. Плотность и масса (7 кл.)",
-            question: "Определите массу алюминиевого бруска объемом 0,02 м³, если плотность алюминия 2700 кг/м³. (Ответ в кг)",
-            answer: 54,
-            solution: "m = ρ · V = 2700 · 0,02 = <b>54 кг</b>."
-          },
-          {
-            name: "Задача 2. Закон Ома (8 кл.)",
-            question: "Напряжение на участке цепи 12 В, сопротивление резистора 4 Ом. Чему равна сила тока? (Ответ в А)",
-            answer: 3,
-            solution: "I = U / R = 12 / 4 = <b>3 А</b>."
-          },
-          {
-            name: "Задача 3. Кинетическая энергия (9 кл.)",
-            question: "Тело массой 4 кг движется со скоростью 5 м/с. Чему равна его кинетическая энергия? (Ответ в Дж)",
-            answer: 50,
-            solution: "Eк = (m · v²) / 2 = (4 · 25) / 2 = <b>50 Дж</b>."
-          }
+          { id: "p7_1", name: "7 кл. • Скорость движения", question: "Велосипедист проехал 300 метров за 20 секунд. Чему равна его скорость? (Ответ в м/с)", answer: 15, solution: "v = S / t = 300 / 20 = <b>15 м/с</b>." },
+          { id: "p7_2", name: "7 кл. • Плотность и масса", question: "Определите массу алюминиевого бруска объёмом 0,02 м³, если плотность алюминия 2700 кг/м³. (Ответ в кг)", answer: 54, solution: "m = ρ · V = 2700 · 0,02 = <b>54 кг</b>." },
+          { id: "p7_3", name: "7 кл. • Давление твёрдого тела", question: "Сила 400 Н действует перпендикулярно на площадь 2 м². Чему равно давление? (Ответ в Па)", answer: 200, solution: "p = F / S = 400 / 2 = <b>200 Па</b>." },
+          { id: "p7_4", name: "7 кл. • Сила Архимеда", question: "Тело объёмом 0,05 м³ полностью погружено в воду (ρ = 1000 кг/м³, g ≈ 10 м/с²). Найдите выталкивающую силу. (Ответ в Н)", answer: 500, solution: "Fа = ρ · g · V = 1000 · 10 · 0,05 = <b>500 Н</b>." },
+          { id: "p7_5", name: "7 кл. • Мощность механизма", question: "Двигатель совершил работу 6000 Дж за 30 секунд. Чему равна его мощность? (Ответ в Вт)", answer: 200, solution: "N = A / t = 6000 / 30 = <b>200 Вт</b>." },
+
+          { id: "p8_1", name: "8 кл. • Количество теплоты", question: "Сколько теплоты нужно для нагревания 2 кг воды на 10 °C? (c = 4200 Дж/(кг·°C), ответ в кДж)", answer: 84, solution: "Q = c · m · Δt = 4200 · 2 · 10 = 84 000 Дж = <b>84 кДж</b>." },
+          { id: "p8_2", name: "8 кл. • Плавление льда", question: "Какое количество теплоты требуется для плавления 3 кг льда при 0 °C? (λ = 330 кДж/кг, ответ в кДж)", answer: 990, solution: "Q = λ · m = 330 · 3 = <b>990 кДж</b>." },
+          { id: "p8_3", name: "8 кл. • Закон Ома", question: "Напряжение на участке цепи 12 В, сопротивление резистора 4 Ом. Чему равна сила тока? (Ответ в А)", answer: 3, solution: "I = U / R = 12 / 4 = <b>3 А</b>." },
+          { id: "p8_4", name: "8 кл. • Последовательное соединение", question: "Два резистора сопротивлением 6 Ом и 9 Ом соединены последовательно. Чему равно общее сопротивление? (Ответ в Ом)", answer: 15, solution: "Rобщ = R₁ + R₂ = 6 + 9 = <b>15 Ом</b>." },
+          { id: "p8_5", name: "8 кл. • Мощность тока", question: "Лампа включена в сеть напряжением 220 В при силе тока 0,5 А. Найдите её мощность. (Ответ в Вт)", answer: 110, solution: "P = U · I = 220 · 0,5 = <b>110 Вт</b>." },
+
+          { id: "p9_1", name: "9 кл. • Ускорение тела", question: "Автомобиль увеличил скорость с 10 м/с до 25 м/с за 5 секунд. Чему равно его ускорение? (Ответ в м/с²)", answer: 3, solution: "a = (v − v₀) / t = (25 − 10) / 5 = <b>3 м/с²</b>." },
+          { id: "p9_2", name: "9 кл. • Второй закон Ньютона", question: "Какая сила сообщает телу массой 8 кг ускорение 2,5 м/с²? (Ответ в Н)", answer: 20, solution: "F = m · a = 8 · 2,5 = <b>20 Н</b>." },
+          { id: "p9_3", name: "9 кл. • Импульс тела", question: "Найдите импульс мяча массой 0,5 кг, летящего со скоростью 14 м/с. (Ответ в кг·м/с)", answer: 7, solution: "p = m · v = 0,5 · 14 = <b>7 кг·м/с</b>." },
+          { id: "p9_4", name: "9 кл. • Кинетическая энергия", question: "Тело массой 4 кг движется со скоростью 5 м/с. Чему равна его кинетическая энергия? (Ответ в Дж)", answer: 50, solution: "Eк = (m · v²) / 2 = (4 · 25) / 2 = <b>50 Дж</b>." },
+          { id: "p9_5", name: "9 кл. • Частота колебаний", question: "Маятник совершает 120 колебаний за 60 секунд. Чему равна частота колебаний? (Ответ в Гц)", answer: 2, solution: "ν = N / t = 120 / 60 = <b>2 Гц</b>." }
         ]
       },
       {
-        subject: "Математика (5–9 классы)",
+        id: "math",
+        subject: "Математика (15 задач • 7–9 классы)",
         items: [
-          {
-            name: "Задача 1. Проценты (6 кл.)",
-            question: "Найдите 25% от числа 160.",
-            answer: 40,
-            solution: "160 · 0,25 = <b>40</b>."
-          },
-          {
-            name: "Задача 2. Теорема Пифагора (8 кл.)",
-            question: "Катеты прямоугольного треугольника равны 6 см и 8 см. Найдите гипотенузу. (Ответ в см)",
-            answer: 10,
-            solution: "c = √(6² + 8²) = √(36 + 64) = √100 = <b>10 см</b>."
-          },
-          {
-            name: "Задача 3. Дискриминант (8 кл.)",
-            question: "Найдите дискриминант квадратного уравнения: x² - 5x + 6 = 0.",
-            answer: 1,
-            solution: "D = b² - 4ac = (-5)² - 4 · 1 · 6 = 25 - 24 = <b>1</b>."
-          }
+          { id: "m7_1", name: "7 кл. • Свойства степеней", question: "Вычислите значение выражения: (2⁵ · 2⁴) / 2⁶.", answer: 8, solution: "2⁵⁺⁴⁻⁶ = 2³ = <b>8</b>." },
+          { id: "m7_2", name: "7 кл. • Разность квадратов", question: "Вычислите удобным способом: 53² − 47².", answer: 600, solution: "(53 − 47)(53 + 47) = 6 · 100 = <b>600</b>." },
+          { id: "m7_3", name: "7 кл. • Линейное уравнение", question: "Решите уравнение: 4x − 7 = 2x + 9.", answer: 8, solution: "2x = 16 ⇒ x = <b>8</b>." },
+          { id: "m7_4", name: "7 кл. • Смежные углы", question: "Один из смежных углов равен 65°. Найдите второй угол. (Ответ в градусах)", answer: 115, solution: "180° − 65° = <b>115°</b>." },
+          { id: "m7_5", name: "7 кл. • Углы треугольника", question: "Два угла треугольника равны 45° и 75°. Найдите третий угол. (Ответ в градусах)", answer: 60, solution: "180° − (45° + 75°) = <b>60°</b>." },
+
+          { id: "m8_1", name: "8 кл. • Квадратные корни", question: "Вычислите: √36 + √64 − √25.", answer: 9, solution: "6 + 8 − 5 = <b>9</b>." },
+          { id: "m8_2", name: "8 кл. • Дискриминант", question: "Найдите дискриминант квадратного уравнения: x² − 5x + 6 = 0.", answer: 1, solution: "D = (−5)² − 4 · 1 · 6 = 25 − 24 = <b>1</b>." },
+          { id: "m8_3", name: "8 кл. • Теорема Виета", question: "Найдите произведение корней уравнения: x² − 9x + 14 = 0.", answer: 14, solution: "По теореме Виета x₁ · x₂ = q = <b>14</b>." },
+          { id: "m8_4", name: "8 кл. • Теорема Пифагора", question: "Катеты прямоугольного треугольника равны 6 см и 8 см. Найдите гипотенузу. (Ответ в см)", answer: 10, solution: "c = √(6² + 8²) = √100 = <b>10 см</b>." },
+          { id: "m8_5", name: "8 кл. • Площадь трапеции", question: "Основания трапеции равны 7 см и 13 см, высота равна 4 см. Найдите площадь трапеции. (Ответ в см²)", answer: 40, solution: "S = ((7 + 13) / 2) · 4 = 10 · 4 = <b>40 см²</b>." },
+
+          { id: "m9_1", name: "9 кл. • Вершина параболы", question: "Найдите абсциссу (x₀) вершины параболы y = x² − 6x + 5.", answer: 3, solution: "x₀ = −b / (2a) = 6 / 2 = <b>3</b>." },
+          { id: "m9_2", name: "9 кл. • Арифметическая прогрессия", question: "Первый член прогрессии a₁ = 4, разность d = 3. Найдите 5-й член (a₅).", answer: 16, solution: "a₅ = 4 + 3 · (5 − 1) = 4 + 12 = <b>16</b>." },
+          { id: "m9_3", name: "9 кл. • Геометрическая прогрессия", question: "Первый член b₁ = 2, знаменатель q = 3. Найдите 4-й член (b₄).", answer: 54, solution: "b₄ = 2 · 3³ = 2 · 27 = <b>54</b>." },
+          { id: "m9_4", name: "9 кл. • Тригонометрия", question: "Чему равно значение выражения: 4 · sin 30° + 2 · cos 60°?", answer: 3, solution: "4 · 0,5 + 2 · 0,5 = 2 + 1 = <b>3</b>." },
+          { id: "m9_5", name: "9 кл. • Длина вектора", question: "Найдите длину вектора a(3; 4).", answer: 5, solution: "|a| = √(3² + 4²) = √25 = <b>5</b>." }
+        ]
+      },
+      {
+        id: "info",
+        subject: "Информатика (15 задач • 7–9 классы)",
+        items: [
+          { id: "i7_1", name: "7 кл. • Мощность алфавита", question: "Информационный вес одного символа равен 6 бит. Сколько символов в этом алфавите (N = 2ⁱ)?", answer: 64, solution: "N = 2⁶ = <b>64</b>." },
+          { id: "i7_2", name: "7 кл. • Объём текста", question: "Сообщение содержит 200 символов, каждый весит 8 бит. Чему равен объём сообщения в Байтах?", answer: 200, solution: "8 бит = 1 Байт ⇒ 200 · 1 = <b>200 Байт</b>." },
+          { id: "i7_3", name: "7 кл. • Палитра цветов RGB", question: "Глубина цвета изображения составляет 4 бита на пиксель. Сколько цветов в палитре?", answer: 16, solution: "N = 2⁴ = <b>16 цветов</b>." },
+          { id: "i7_4", name: "7 кл. • Перевод бит в Байты", question: "Сколько полных Байт содержится в 96 битах?", answer: 12, solution: "96 / 8 = <b>12 Байт</b>." },
+          { id: "i7_5", name: "7 кл. • Объём картинки", question: "Растровое изображение размером 10×10 пикселей кодируется с глубиной 8 бит. Чему равен его объём в Байтах?", answer: 100, solution: "10 · 10 · 1 Байт = <b>100 Байт</b>." },
+          
+          { id: "i8_1", name: "8 кл. • Двоичная система", question: "Переведите двоичное число 1011₂ в десятичную систему счисления.", answer: 11, solution: "1·8 + 0·4 + 1·2 + 1·1 = <b>11</b>." },
+          { id: "i8_2", name: "8 кл. • Шестнадцатеричная система", question: "Чему равно шестнадцатеричное число 1A₁₆ в десятичной системе (A = 10)?", answer: 26, solution: "1·16 + 10 = <b>26</b>." },
+          { id: "i8_3", name: "8 кл. • Алгебра логики (ОГЭ №3)", question: "Найдите наименьшее целое число X, для которого истинно высказывание: НЕ (X < 7) И (X нечётное).", answer: 7, solution: "НЕ (X < 7) означает X ≥ 7. Наименьшее нечётное ≥ 7 — это <b>7</b>." },
+          { id: "i8_4", name: "8 кл. • Передача файла по сети", question: "Скорость соединения 2000 бит/с. Сколько Кбит передастся за 15 секунд?", answer: 30, solution: "2000 · 15 = 30 000 бит = <b>30 Кбит</b>." },
+          { id: "i8_5", name: "8 кл. • Линейный алгоритм", question: "a = 5; b = a * 3; a = b − 4. Чему равно значение переменной a после выполнения?", answer: 11, solution: "b = 15; a = 15 − 4 = <b>11</b>." },
+
+          { id: "i9_1", name: "9 кл. • Кбайты в Байты", question: "Сколько Байт составляет информационный объём 2 Кбайта?", answer: 2048, solution: "2 · 1024 = <b>2048 Байт</b>." },
+          { id: "i9_2", name: "9 кл. • Степени двойки", question: "Вычислите: 2¹³ / 2¹⁰.", answer: 8, solution: "2¹³⁻¹⁰ = 2³ = <b>8</b>." },
+          { id: "i9_3", name: "9 кл. • Остаток от деления в Python", question: "Что выведет программа на Python: print(17 % 5)?", answer: 2, solution: "Остаток от деления 17 на 5 равен <b>2</b>." },
+          { id: "i9_4", name: "9 кл. • Целочисленное деление в Python", question: "Что выведет программа на Python: print(23 // 4)?", answer: 5, solution: "23 делится на 4 нацело <b>5</b> раз." },
+          { id: "i9_5", name: "9 кл. • Сжатие архива", question: "Файл размером 120 Мбайт сжали архиватором на 25%. Сколько Мбайт стал весить архив?", answer: 90, solution: "120 − (120 · 0,25) = 120 − 30 = <b>90 Мбайт</b>." }
         ]
       }
     ];
-
     function renderApp() {
       const root = document.getElementById("app-root");
       root.innerHTML = APP_DATA.map((section, sIdx) => `
@@ -1648,31 +1670,43 @@
         </div>
       `;
     }
+ let solvedTasks = JSON.parse(localStorage.getItem("smartik_solved") || "[]");
+
+    function switchTaskSub(sub) {
+      document.getElementById("subbtn-solve").classList.toggle("active", sub === "solve");
+      document.getElementById("subbtn-stats").classList.toggle("active", sub === "stats");
+      document.getElementById("tasks-view-solve").style.display = sub === "solve" ? "block" : "none";
+      document.getElementById("tasks-view-stats").style.display = sub === "stats" ? "block" : "none";
+      if (sub === "stats") renderStats();
+    }
 
     function renderTasks() {
       const tRoot = document.getElementById("tasks-root");
-      tRoot.innerHTML = TASKS_DATA.map((group, gIdx) => `
+      tRoot.innerHTML = TASKS_DATA.map((group, gIdx) => {
+        const doneInGroup = group.items.filter(it => solvedTasks.includes(it.id)).length;
+        return `
         <div class="main-section">
           <button class="sub-card-btn" onclick="toggleBlock('tgrp-${gIdx}', this)">
-            <span>${group.subject}</span>
+            <span>${group.subject} <span style="color:var(--accent-purple); font-size:13px;">(${doneInGroup}/${group.items.length})</span></span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-content" id="tgrp-${gIdx}">
             ${group.items.map((item, iIdx) => {
               const uid = `t-${gIdx}-${iIdx}`;
+              const isDone = solvedTasks.includes(item.id);
               return `
-                <div class="topic-card">
+                <div class="topic-card" style="${isDone ? 'border-color:#10b981;' : ''}">
                   <div class="topic-header" onclick="toggleBlock('titem-${uid}', this)">
-                    <span>${item.name}</span>
+                    <span>${isDone ? '✅  ' : ''}${item.name}</span>
                     <span class="arrow">▼</span>
                   </div>
                   <div class="topic-body" id="titem-${uid}">
                     <p>${item.question}</p>
                     <div class="task-check-row">
-                      <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
-                      <button class="task-check-btn" onclick="checkTask('${uid}', ${item.answer})">Проверить</button>
+                    <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
+                      <button class="task-check-btn" onclick="checkTask('${uid}', '${item.id}', ${item.answer})">Проверить</button>
                     </div>
-                    <div class="task-feedback" id="fb-${uid}"></div>
+                    <div class="task-feedback" id="fb-${uid}" style="color:${isDone ? '#10b981' : ''}">${isDone ? 'Задача уже решена и засчитана!' : ''}</div>
                     <button class="task-answer-btn" onclick="toggleSimple('sol-${uid}')">Показать решение</button>
                     <div class="task-solution" id="sol-${uid}">${item.solution}</div>
                   </div>
@@ -1681,10 +1715,10 @@
             }).join("")}
           </div>
         </div>
-      `).join("");
+      `}).join("");
     }
 
-    function checkTask(uid, rightAnswer) {
+    function checkTask(uid, taskId, rightAnswer) {
       const userVal = parseFloat(document.getElementById(`ans-${uid}`).value);
       const fb = document.getElementById(`fb-${uid}`);
       if (isNaN(userVal)) {
@@ -1694,10 +1728,87 @@
       }
       if (Math.abs(userVal - rightAnswer) < 0.01) {
         fb.style.color = "#10b981";
-        fb.innerText = "Верно! Отличная работа!";
+        fb.innerText = "Верно! Результат сохранён в прогресс!";
+        if (!solvedTasks.includes(taskId)) {
+          solvedTasks.push(taskId);
+          localStorage.setItem("smartik_solved", JSON.stringify(solvedTasks));
+          renderStats();
+        }
       } else {
         fb.style.color = "#ef4444";
         fb.innerText = "Неверно, попробуй пересчитать!";
+      }
+    }
+
+    function renderStats() {
+      const sRoot = document.getElementById("stats-root");
+      if (!sRoot) return;
+      const total = TASKS_DATA.reduce((acc, g) => acc + g.items.length, 0);
+      const done = solvedTasks.length;
+      const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+
+      const t1 = Math.ceil(total / 3);
+      const t2 = Math.ceil((total * 2) / 3);
+      const t3 = total;
+
+      let rank = "Начинающий";
+      if (done >= t3) rank = "Инженер";
+      else if (done >= t2) rank = "Стажёр";
+      else if (done >= t1) rank = "Ученик";
+
+      const detailsHtml = TASKS_DATA.map(g => {
+        const gDone = g.items.filter(it => solvedTasks.includes(it.id)).length;
+        return `<div class="subj-stat-row"><span>${g.subject.split(' (')[0]}</span><span style="color:var(--accent-purple);">${gDone} из ${g.items.length}</span></div>`;
+      }).join("");
+
+      sRoot.innerHTML = `
+        <div class="progress-card">
+          <div class="progress-header">
+            <div>
+              <div class="progress-title">Общий прогресс</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Текущий ранг: <b style="color:var(--accent-purple);">${rank}</b></div>
+            </div>
+            <div class="progress-count">${done} из ${total}</div>
+          </div>
+
+          <div class="progress-track-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <div class="milestone ${done >= t1 ? 'reached' : ''}" style="left:33.3%;">
+              <div class="milestone-dot"></div>
+              <div class="milestone-label">Ученик (${t1})</div>
+            </div>
+            <div class="milestone ${done >= t2 ? 'reached' : ''}" style="left:66.6%;">
+              <div class="milestone-dot"></div>
+              <div class="milestone-label">Стажёр (${t2})</div>
+            </div>
+            <div class="milestone ${done >= t3 ? 'reached' : ''}" style="left:97%;">
+              <div class="milestone-dot"></div>
+              <div class="milestone-label">Инженер (${t3})</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-section">
+          <button class="sub-card-btn" onclick="toggleBlock('stats-details', this)">
+            <span>Подробности результатов</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-content" id="stats-details">
+            ${detailsHtml}
+            <button class="reset-btn" onclick="resetProgress()">Сбросить весь прогресс</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetProgress() {
+      if (confirm("Точно сбросить все решённые задачи?")) {
+        solvedTasks = [];
+        localStorage.removeItem("smartik_solved");
+        renderTasks();
+        renderStats();
       }
     }
 
