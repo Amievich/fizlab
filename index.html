@@ -795,10 +795,18 @@
     <div id="app-root"></div>
   </div>
 
-  <div id="tab-tasks" class="tab-view">
-    <div class="section-heading">Тренажёр задач</div>
+ <div id="tab-tasks" class="tab-view">
+  <div class="tasks-subnav">
+    <button class="tasks-subbtn active" id="subbtn-solve" onclick="switchTaskSub('solve')">Задачи</button>
+    <button class="tasks-subbtn" id="subbtn-stats" onclick="switchTaskSub('stats')">Результаты</button>
+  </div>
+  <div id="tasks-view-solve">
     <div id="tasks-root"></div>
   </div>
+  <div id="tasks-view-stats" style="display:none;">
+    <div id="stats-root"></div>
+  </div>
+</div>
 
   <div id="tab-calc" class="tab-view">
     <div class="section-heading">Умный калькулятор</div>
