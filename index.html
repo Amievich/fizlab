@@ -418,6 +418,134 @@
     }
 
     .task-solution.active { display: block; }
+    
+    .tasks-subnav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--sub-card-bg);
+      padding: 5px;
+      border-radius: 16px;
+      border: var(--border-w) solid var(--border-color);
+    }
+    .tasks-subbtn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tasks-subbtn.active {
+      background: linear-gradient(135deg, #7c3aed, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+    }
+    .progress-card {
+      background: var(--card-bg);
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: var(--border-b-w) solid var(--border-b-color);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 14px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .progress-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .progress-count {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent-purple);
+    }
+    .progress-track-wrap {
+      position: relative;
+      padding: 6px 0 32px;
+    }
+    .progress-track {
+      height: 16px;
+      background: var(--sub-card-bg);
+      border-radius: 99px;
+      border: 1.5px solid var(--border-color);
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7c3aed, #3b82f6, #a855f7);
+      background-size: 200% 100%;
+      border-radius: 99px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .milestone {
+      position: absolute;
+      top: 4px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .milestone-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #71717a;
+      border: 3px solid var(--card-bg);
+      transition: all 0.35s ease;
+    }
+    .milestone.reached .milestone-dot {
+      background: #ffffff;
+      border-color: #7c3aed;
+      transform: scale(1.25);
+      box-shadow: 0 0 12px #ffffff, 0 0 20px #8b5cf6;
+    }
+    .milestone-label {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transform: translateX(-18%);
+    }
+    .milestone.reached .milestone-label {
+      color: var(--accent-purple);
+    }
+    .subj-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--sub-card-bg);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .reset-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      background: none;
+      border: 1.5px solid #ef4444;
+      color: #ef4444;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .smart-calc-box {
       background: var(--card-bg);
