@@ -1815,6 +1815,18 @@ function switchTaskSub(sub) {
       `}).join("");
     }
 
+   function revealSolution(uid, taskId) {
+      const solEl = document.getElementById(`sol-${uid}`);
+      solEl.classList.toggle("active");
+      if (!solvedTasks.includes(taskId) && !peekedTasks.includes(taskId)) {
+        peekedTasks.push(taskId);
+        saveProgress();
+        const fb = document.getElementById(`fb-${uid}`);
+        fb.style.color = "#f59e0b";
+        fb.innerText = "Решение открыто до решения — эта задача не пойдёт в шкалу.";
+      }
+    }
+
     function checkTask(uid, taskId, rightAnswer) {
       const userVal = parseFloat(document.getElementById(`ans-${uid}`).value);
       const fb = document.getElementById(`fb-${uid}`);
@@ -1823,13 +1835,20 @@ function switchTaskSub(sub) {
         fb.innerText = "Введите число!";
         return;
       }
+      document.getElementById(`solbtn-${uid}`).style.display = "inline-block";
+
       if (Math.abs(userVal - rightAnswer) < 0.01) {
-        fb.style.color = "#10b981";
-        fb.innerText = "Верно! Результат сохранён в прогресс!";
-        if (!solvedTasks.includes(taskId)) {
-          solvedTasks.push(taskId);
-          saveProgress();
-          renderStats();
+        if (peekedTasks.includes(taskId)) {
+          fb.style.color = "#f59e0b";
+          fb.innerText = "Ответ верный, но решение было подсмотрено заранее — балл не начислен.";
+        } else {
+          fb.style.color = "#10b981";
+          fb.innerText = "Верно! Результат сохранён в прогресс!";
+          if (!solvedTasks.includes(taskId)) {
+            solvedTasks.push(taskId);
+            saveProgress();
+            renderStats();
+          }
         }
       } else {
         fb.style.color = "#ef4444";
@@ -1911,6 +1930,7 @@ function switchTaskSub(sub) {
      renderTasks();
      renderStats();
    }
+  }
 
     function toggleBlock(id, btnEl) {
       document.getElementById(id).classList.toggle("active");
