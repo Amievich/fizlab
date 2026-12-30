@@ -419,32 +419,47 @@
 
     .task-solution.active { display: block; }
     
-    .tasks-subnav {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      background: var(--sub-card-bg);
-      padding: 5px;
-      border-radius: 16px;
-      border: var(--border-w) solid var(--border-color);
-    }
-    .tasks-subbtn {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tasks-subbtn.active {
-      background: linear-gradient(135deg, #7c3aed, #3b82f6);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
-    }
+   .tasks-subnav {
+   position: relative;
+   display: flex;
+   margin-bottom: 16px;
+   background: var(--sub-card-bg);
+   padding: 5px;
+   border-radius: 16px;
+   border: var(--border-w) solid var(--border-color);
+ }
+ .tasks-pill {
+   position: absolute;
+   top: 5px;
+   left: 5px;
+   width: calc(50% - 5px);
+   height: calc(100% - 10px);
+   background: linear-gradient(135deg, #7c3aed, #3b82f6);
+   border-radius: 12px;
+   box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+   transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
+   z-index: 1;
+ }
+ .tasks-subnav.stats-mode .tasks-pill {
+   transform: translateX(100%);
+ }
+ .tasks-subbtn {
+   position: relative;
+   z-index: 2;
+   flex: 1;
+   padding: 10px;
+   border: none;
+   border-radius: 12px;
+   background: transparent;
+   color: var(--text-muted);
+   font-size: 14px;
+   font-weight: 800;
+   cursor: pointer;
+   transition: color 0.25s;
+ }
+ .tasks-subbtn.active {
+   color: #ffffff;
+ }
     .progress-card {
       background: var(--card-bg);
       border: var(--border-w) solid var(--border-color);
@@ -795,11 +810,11 @@
     <div id="app-root"></div>
   </div>
 
- <div id="tab-tasks" class="tab-view">
-  <div class="tasks-subnav">
-    <button class="tasks-subbtn active" id="subbtn-solve" onclick="switchTaskSub('solve')">Задачи</button>
-    <button class="tasks-subbtn" id="subbtn-stats" onclick="switchTaskSub('stats')">Результаты</button>
-  </div>
+<div class="tasks-subnav" id="tasks-subnav">
+  <div class="tasks-pill"></div>
+  <button class="tasks-subbtn active" id="subbtn-solve" onclick="switchTaskSub('solve')">Задачи</button>
+  <button class="tasks-subbtn" id="subbtn-stats" onclick="switchTaskSub('stats')">Результаты</button>
+</div>
   <div id="tasks-view-solve">
     <div id="tasks-root"></div>
   </div>
@@ -1672,7 +1687,8 @@
     }
  let solvedTasks = JSON.parse(localStorage.getItem("smartik_solved") || "[]");
 
-    function switchTaskSub(sub) {
+function switchTaskSub(sub) {
+      document.getElementById("tasks-subnav").classList.toggle("stats-mode", sub === "stats");
       document.getElementById("subbtn-solve").classList.toggle("active", sub === "solve");
       document.getElementById("subbtn-stats").classList.toggle("active", sub === "stats");
       document.getElementById("tasks-view-solve").style.display = sub === "solve" ? "block" : "none";
@@ -1682,34 +1698,56 @@
 
     function renderTasks() {
       const tRoot = document.getElementById("tasks-root");
+      const grades = [
+        { key: "7 кл.", label: "7 класс" },
+        { key: "8 кл.", label: "8 класс" },
+        { key: "9 кл.", label: "9 класс" }
+      ];
+
       tRoot.innerHTML = TASKS_DATA.map((group, gIdx) => {
         const doneInGroup = group.items.filter(it => solvedTasks.includes(it.id)).length;
         return `
         <div class="main-section">
           <button class="sub-card-btn" onclick="toggleBlock('tgrp-${gIdx}', this)">
-            <span>${group.subject} <span style="color:var(--accent-purple); font-size:13px;">(${doneInGroup}/${group.items.length})</span></span>
+            <span>${group.subject.split(' (')[0]} <span style="color:var(--accent-purple); font-size:13px;">(${doneInGroup}/${group.items.length})</span></span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-content" id="tgrp-${gIdx}">
-            ${group.items.map((item, iIdx) => {
-              const uid = `t-${gIdx}-${iIdx}`;
-              const isDone = solvedTasks.includes(item.id);
+            ${grades.map((gr, grIdx) => {
+              const classItems = group.items.filter(it => it.name.startsWith(gr.key));
+              const doneInClass = classItems.filter(it => solvedTasks.includes(it.id)).length;
               return `
-                <div class="topic-card" style="${isDone ? 'border-color:#10b981;' : ''}">
-                  <div class="topic-header" onclick="toggleBlock('titem-${uid}', this)">
-                    <span>${isDone ? '✅  ' : ''}${item.name}</span>
-                    <span class="arrow">▼</span>
-                  </div>
-                  <div class="topic-body" id="titem-${uid}">
-                    <p>${item.question}</p>
-                    <div class="task-check-row">
-                    <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
-                      <button class="task-check-btn" onclick="checkTask('${uid}', '${item.id}', ${item.answer})">Проверить</button>
-                    </div>
-                    <div class="task-feedback" id="fb-${uid}" style="color:${isDone ? '#10b981' : ''}">${isDone ? 'Задача уже решена и засчитана!' : ''}</div>
-                    <button class="task-answer-btn" onclick="toggleSimple('sol-${uid}')">Показать решение</button>
-                    <div class="task-solution" id="sol-${uid}">${item.solution}</div>
-                  </div>
+                <button class="class-btn" onclick="toggleBlock('tcls-${gIdx}-${grIdx}', this)">
+                  <span>${gr.label} <span style="color:var(--accent-purple); font-size:12px;">(${doneInClass}/${classItems.length})</span></span>
+                  <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-content" id="tcls-${gIdx}-${grIdx}">
+                  ${classItems.map((item, iIdx) => {
+                    const uid = `t-${gIdx}-${grIdx}-${iIdx}`;
+                    const isDone = solvedTasks.includes(item.id);
+                    const isPeeked = peekedTasks.includes(item.id);
+                    const cleanTitle = item.name.replace(/^7 кл\.\s*•\s*|^8 кл\.\s*•\s*|^9 кл\.\s*•\s*/, "");
+                    return `
+                      <div class="topic-card" style="${isDone ? 'border-color:#10b981;' : (isPeeked ? 'border-color:#f59e0b;' : '')}">
+                        <div class="topic-header" onclick="toggleBlock('titem-${uid}', this)">
+                          <span>${isDone ? '✅ ' : (isPeeked ? '👀 ' : '')}${cleanTitle}</span>
+                          <span class="arrow">▼</span>
+                        </div>
+                        <div class="topic-body" id="titem-${uid}">
+                          <p>${item.question}</p>
+                          <div class="task-check-row">
+                            <input type="number" step="any" class="task-input" id="ans-${uid}" placeholder="Ответ..." />
+                            <button class="task-check-btn" onclick="checkTask('${uid}', '${item.id}', ${item.answer})">Проверить</button>
+                          </div>
+                          <div class="task-feedback" id="fb-${uid}" style="color:${isDone ? '#10b981' : (isPeeked ? '#f59e0b' : '')}">
+                            ${isDone ? 'Задача решена честно и засчитана в прогресс!' : (isPeeked ? 'Решение было открыто заранее — в прогресс не идёт.' : '')}
+                          </div>
+                          <button class="task-answer-btn" id="solbtn-${uid}" style="${(isDone || isPeeked) ? 'display:inline-block;' : 'display:none;'}" onclick="revealSolution('${uid}', '${item.id}')">Показать решение</button>
+                          <div class="task-solution" id="sol-${uid}">${item.solution}</div>
+                        </div>
+                      </div>
+                      `;
+                  }).join("")}
                 </div>
               `;
             }).join("")}
@@ -1751,10 +1789,10 @@
       const t2 = Math.ceil((total * 2) / 3);
       const t3 = total;
 
-      let rank = "Начинающий";
+      let rank = "Ученик";
       if (done >= t3) rank = "Инженер";
       else if (done >= t2) rank = "Стажёр";
-      else if (done >= t1) rank = "Ученик";
+      else if (done >= t1) rank = "Практикант";
 
       const detailsHtml = TASKS_DATA.map(g => {
         const gDone = g.items.filter(it => solvedTasks.includes(it.id)).length;
@@ -1777,7 +1815,7 @@
             </div>
             <div class="milestone ${done >= t1 ? 'reached' : ''}" style="left:33.3%;">
               <div class="milestone-dot"></div>
-              <div class="milestone-label">Ученик (${t1})</div>
+              <div class="milestone-label">Практикант (${t1})</div>
             </div>
             <div class="milestone ${done >= t2 ? 'reached' : ''}" style="left:66.6%;">
               <div class="milestone-dot"></div>
