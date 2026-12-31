@@ -774,6 +774,61 @@
       transition: transform 0.1s;
     }
     .ai-hero-btn:active { transform: translateY(2px); }
+    .search-pill-btn {
+      background: var(--sub-card-bg);
+      border: var(--border-w) solid var(--border-color);
+      border-bottom: calc(var(--border-b-w) - 1px) solid var(--border-b-color);
+      color: var(--text-muted);
+      padding: 7px 11px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s, border-color 0.2s;
+    }
+    .search-pill-btn:active { transform: translateY(2px); }
+    .search-pill-btn.active {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+    }
+    .search-box-wrap {
+      display: none;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .search-box-wrap.active { display: flex; align-items: center; gap: 8px; }
+    .search-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--accent-purple);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      box-shadow: var(--card-shadow);
+    }
+    .search-clear-btn {
+      background: var(--sub-card-bg);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .search-crumb {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
   </style>
 </head>
 <body>
@@ -786,6 +841,10 @@
       <div class="subtitle">Физика, Математика и Космос</div>
     </div>
     <div class="header-controls">
+      <button class="search-pill-btn" id="searchToggleBtn" onclick="toggleSearch()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <span>Поиск</span>
+    </button>
       <button class="ctrl-btn" id="styleToggle" onclick="toggleStyle()">Неон</button>
       <button class="ctrl-btn" id="themeToggle" onclick="toggleTheme()">Тёмная</button>
     </div>
@@ -806,7 +865,12 @@
     <button class="ai-send-btn" onclick="sendAiMsg()">Отправить</button>
   </div>
 </div>
-  <div id="tab-ref" class="tab-view active">
+ <div id="tab-ref" class="tab-view active">
+    <div class="search-box-wrap" id="searchBoxWrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="Найти формулу, тему или раздел..." oninput="runSearch()" />
+      <button class="search-clear-btn" onclick="clearSearch()">✕</button>
+    </div>
+    <div id="search-results" style="display:none;"></div>
     <div id="app-root"></div>
   </div>
 
@@ -1020,6 +1084,25 @@
               name: "5. Электромагнитное поле и ядерная физика",
               text: "• <b>Электромагнитная индукция (Фарадей)</b> — возникновение электрического тока в замкнутом контуре при изменении магнитного потока через него (основа работы всех генераторов электростанций).<br>• <b>Радиоактивность</b> — самопроизвольное превращение неустойчивых атомных ядер в другие ядра с испусканием α-частиц (ядра гелия), β-частиц (электронов) и γ-излучения.<br>• <b>Период полураспада</b> — время, за которое распадается половина исходного числа радиоактивных атомов.<br>• <b>Ядерная реакция деления</b> — расщепление тяжёлого ядра (например, урана-235) при попадании нейтрона с выделением огромной энергии."
             }
+                ]
+              }
+            ]
+          }
+          {
+            id: "phys-constants",
+            title: "Константы и приставки СИ",
+            classes: [
+              {
+                grade: "Справочные таблицы для расчётов",
+                topics: [
+                  {
+                    name: "1. Главные физические константы",
+                    text: "• <b>Ускорение свободного падения (g):</b> 9,8 м/с² (для быстрых расчётов ≈ 10 м/с²)<br>• <b>Гравитационная постоянная (G):</b> 6,67 · 10⁻¹¹ Н·м²/кг²<br>• <b>Плотность воды (ρ):</b> 1000 кг/м³ (или 1 г/см³)<br>• <b>Плотность льда / керосина:</b> 900 кг/м³ / 800 кг/м³<br>• <b>Плотность алюминия / железа:</b> 2700 кг/м³ / 7800 кг/м³<br>• <b>Плотность воздуха (у Земли):</b> 1,29 кг/м³<br>• <b>Удельная теплоёмкость воды (c):</b> 4200 Дж/(кг·°C)<br>• <b>Удельная теплоёмкость льда:</b> 2100 Дж/(кг·°C)<br>• <b>Удельная теплота плавления льда (λ):</b> 330 кДж/кг (3,3 · 10⁵ Дж/кг)<br>• <b>Удельная теплота парообразования воды (L):</b> 2,3 МДж/кг (2,3 · 10⁶ Дж/кг)<br>• <b>Скорость света в вакууме (c):</b> 3 · 10⁸ м/с (300 000 км/с)<br>• <b>Скорость звука в воздухе (при 20 °C):</b> ≈ 340 м/с"
+                  },
+                  {
+                    name: "2. Приставки СИ и перевод единиц",
+                    text: "• <b>Гига (Г):</b> × 10⁹ (1 000 000 000)<br>• <b>Мега (М):</b> × 10⁶ (1 000 000) — например, 2 МДж = 2 000 000 Дж<br>• <b>Кило (к):</b> × 10³ (1 000) — например, 5 км = 5000 м<br>• <b>Гекто (г):</b> × 10² (100) — например, 1 гПа = 100 Па<br>• <b>Деци (д):</b> × 10⁻¹ (0,1) — например, 1 дм = 0,1 м<br>• <b>Санти (с):</b> × 10⁻² (0,01) — например, 25 см = 0,25 м<br>• <b>Милли (м):</b> × 10⁻³ (0,001) — например, 40 мм = 0,04 м<br>• <b>Микро (мк):</b> × 10⁻⁶ (0,000001)<br>• <b>Нано (н):</b> × 10⁻⁹ (0,000000001)<br><br><b>Частые переводы в СИ:</b><br>• 1 г = 0,001 кг (разделить на 1000)<br>• 1 см² = 0,0001 м² (разделить на 10 000)<br>• 1 см³ = 0,000001 м³ (разделить на 1 000 000)<br>• 1 км/ч = 1 / 3,6 м/с (например, 36 км/ч = 10 м/с)"
+                  }
                 ]
               }
             ]
@@ -2097,6 +2180,76 @@ const WORKER_URL = "https://" + "smartik-ai.romanvoinov55.workers.dev";
         document.getElementById(loadId).innerText = "Ошибка сети. Проверь интернет или ссылку Worker.";
       }
       box.scrollTop = box.scrollHeight;
+    }
+    function toggleSearch() {
+      switchTab("ref");
+      const wrap = document.getElementById("searchBoxWrap");
+      const btn = document.getElementById("searchToggleBtn");
+      const isOpen = wrap.classList.toggle("active");
+      btn.classList.toggle("active", isOpen);
+      if (isOpen) {
+        document.getElementById("searchInput").focus();
+      } else {
+        clearSearch();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("search-results").style.display = "none";
+      document.getElementById("search-results").innerHTML = "";
+      document.getElementById("app-root").style.display = "block";
+    }
+
+    function runSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const resBox = document.getElementById("search-results");
+      const appRoot = document.getElementById("app-root");
+
+      if (!q) {
+        resBox.style.display = "none";
+        resBox.innerHTML = "";
+        appRoot.style.display = "block";
+        return;
+      }
+
+      appRoot.style.display = "none";
+      resBox.style.display = "block";
+
+      let matches = [];
+      APP_DATA.forEach((sec) => {
+        sec.categories.forEach((cat) => {
+          cat.classes.forEach((cls) => {
+            cls.topics.forEach((topic) => {
+              const formulaText = topic.formulas
+                ? topic.formulas.map(f => f.math + " " + f.desc).join(" ")
+                : "";
+              const haystack = (
+                sec.title + " " + cat.title + " " + cls.grade + " " +
+                topic.name + " " + (topic.text || "") + " " + formulaText
+              ).toLowerCase();
+
+              if (haystack.includes(q)) {
+                matches.push({
+                  crumb: `${sec.title} • ${cls.grade}`,
+                  topic
+                });
+              }
+            });
+          });
+        });
+      });
+
+      if (matches.length === 0) {
+        resBox.innerHTML = `<div class="topic-card" style="text-align:center; color:var(--text-muted);">По запросу «<b>${q.replace(/</g, "&lt;")}</b>» ничего не найдено</div>`;
+        return;
+      }
+
+      resBox.innerHTML = matches.map((m, idx) => {
+        const uid = `srch-${idx}`;
+        const cardHtml = renderTopic(m.topic, uid).replace(`id="top-${uid}"`, `id="top-${uid}" class="active"`);
+        return `<div class="search-crumb">${m.crumb}</div>` + cardHtml;
+      }).join("");
     }
     renderApp();
     renderTasks();
